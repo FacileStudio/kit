@@ -88,7 +88,8 @@ cargo test --workspace --locked -- --ignored
 
 1. Bump `version` under `[workspace.package]` in `Cargo.toml`. Both crates inherit it.
 2. Move the `## [Unreleased]` items in `CHANGELOG.md` under `## [X.Y.Z] - YYYY-MM-DD`.
-3. Run the gate, merge to `main`, then tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. Run the gate, merge to `main`, then tag and push the tag to both remotes: the forge
+   (`origin`) and GitHub, where the release job runs.
 
 `.github/workflows/release.yml` runs on the tag:
 
@@ -98,6 +99,9 @@ cargo test --workspace --locked -- --ignored
   and `LICENSE` at the top level
 - writes `checksums.txt` and publishes the GitHub release, with the notes taken from the
   matching `CHANGELOG.md` section
+- publishes the same files on the forge with `scripts/forge-release.sh`, using the
+  `FORGE_TOKEN` secret. kit downloads from the forge only, so a release missing there reaches
+  nobody. Push the tag to the forge too before the job runs.
 - writes `Casks/kit.rb` with `scripts/cask.sh` and pushes it to `FacileStudio/homebrew-tap`,
   using the `HOMEBREW_TAP_GITHUB_TOKEN` secret
 
@@ -107,7 +111,12 @@ Check the release has 4 archives plus `checksums.txt`:
 
 ```sh
 gh release view vX.Y.Z --repo FacileStudio/kit
+curl -fsSL https://forge.facile.studio/api/v1/repos/FacileStudio/kit/releases/latest | jq '.tag_name, [.assets[].name]'
 ```
+
+The forge has no Actions runner yet, so `.forgejo/workflows/ci.yml` fails at once there. When the
+release job could not publish on the forge, run the script by hand with the GitHub assets:
+`FORGE_TOKEN=... sh scripts/forge-release.sh vX.Y.Z notes.md dist/*.tar.gz dist/checksums.txt`.
 
 ## Static musl builds locally
 

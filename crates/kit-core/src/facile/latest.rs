@@ -2,32 +2,38 @@ use std::collections::HashMap;
 
 use serde::Deserialize;
 
-use super::github::Github;
+use super::forge::Forge;
+use super::version::outdated;
 use super::FacileError;
 
+const PAGE: usize = 50;
+
 #[derive(Deserialize)]
-struct LatestRelease {
+struct Release {
     #[serde(default)]
     tag_name: String,
+    #[serde(default)]
+    draft: bool,
+    #[serde(default)]
+    prerelease: bool,
 }
 
-impl Github {
-    /// The latest release tag of `owner/repo`, through the `/releases/latest` redirect.
+impl Forge {
+    /// The newest published release tag of `owner/repo`, by version order.
     ///
-    /// The redirect is tried twice, then the API answers. A repository kit cannot read looks like one
-    /// with no release, so that error names both causes.
+    /// The forge's own `releases/latest` orders by date, and releases imported from GitHub all carry
+    /// the same date, so it can name an old tag. Comparing versions does not. A server error is retried once.
     pub fn latest_tag(&self, repo: &str) -> Result<String, FacileError> {
-        let mut last = None;
-        for _ in 0..2 {
-            match self.redirect_tag(repo) {
-                Ok(tag) => return Ok(tag),
-                Err(e @ FacileError::NoRelease(_)) => return Err(e),
-                Err(e) => last = Some(e),
-            }
-        }
-        let last = last.map(|e| e.to_string()).unwrap_or_default();
-        self.api_latest_tag(repo)
-            .map_err(|api| FacileError::Download(format!("{last} (API fallback: {api})")))
+        let releases = match self.releases(repo) {
+            Err(e) if server_error(&e) => self.releases(repo)?,
+            other => other?,
+        };
+        newest(&releases).ok_or_else(|| {
+            FacileError::NoRelease(format!(
+                "{repo} has no published release on the forge: check that the repository is public \
+                 and has a release published"
+            ))
+        })
     }
 
     /// Every repo mapped to its latest tag, resolved in parallel. A failed lookup maps to an empty tag.
@@ -45,37 +51,29 @@ impl Github {
         })
     }
 
-    fn redirect_tag(&self, repo: &str) -> Result<String, FacileError> {
-        let url = format!("{}/{repo}/releases/latest", self.web);
-        let head = self.net.head(&url)?;
-        if head.status >= 500 {
-            return Err(super::net::HttpError::Status {
-                name: format!("{repo} releases/latest"),
-                code: head.status,
-            }
-            .into());
-        }
-        let path = head.url.split(['?', '#']).next().unwrap_or_default();
-        match path.split_once("/releases/tag/") {
-            Some((_, tag)) if !tag.is_empty() => Ok(tag.to_string()),
-            _ => Err(FacileError::NoRelease(format!(
-                "cannot read a release tag for {repo} (status {}): check that the repository is public \
-                 and has a release published",
-                head.status
-            ))),
-        }
+    fn releases(&self, repo: &str) -> Result<Vec<Release>, FacileError> {
+        let url = format!("{}/api/v1/repos/{repo}/releases?limit={PAGE}", self.web);
+        let body = self.net.get(&url, &self.api_headers())?;
+        serde_json::from_slice(&body)
+            .map_err(|e| FacileError::Download(format!("cannot read the releases of {repo}: {e}")))
     }
+}
 
-    fn api_latest_tag(&self, repo: &str) -> Result<String, FacileError> {
-        let url = format!("{}/repos/{repo}/releases/latest", self.api);
-        let body = self
-            .net
-            .get(&url, &self.api_headers("application/vnd.github+json"))?;
-        match serde_json::from_slice::<LatestRelease>(&body) {
-            Ok(r) if !r.tag_name.is_empty() => Ok(r.tag_name),
-            _ => Err(FacileError::Download(format!(
-                "cannot read the latest release of {repo}"
-            ))),
-        }
-    }
+fn server_error(e: &FacileError) -> bool {
+    matches!(e, FacileError::Http(h) if h.code().is_some_and(|c| c >= 500))
+}
+
+fn newest(releases: &[Release]) -> Option<String> {
+    releases
+        .iter()
+        .filter(|r| !r.draft && !r.prerelease && !r.tag_name.is_empty())
+        .map(|r| r.tag_name.clone())
+        .reduce(|best, tag| {
+            let (b, t) = (best.trim_start_matches('v'), tag.trim_start_matches('v'));
+            if outdated(b, t) {
+                tag
+            } else {
+                best
+            }
+        })
 }

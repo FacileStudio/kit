@@ -25,7 +25,7 @@ pub fn run(ctx: &Ctx) -> Result<()> {
     let backend = ctx.backend()?;
     let latest = backend
         .latest_cache()
-        .refresh(&backend.github, &repos, SystemTime::now());
+        .refresh(&backend.forge, &repos, SystemTime::now());
     let mut stale = vec![kit_item(&latest)];
     stale.extend(tools.iter().map(|t| tool_item(ctx, t, &latest)));
     let stale: Vec<Item> = stale.into_iter().flatten().collect();

@@ -6,9 +6,9 @@ use super::fetch::{Fetch, HttpFetch};
 use super::{cache, chain, merge, sources, CatalogError, Manifest, SourceConfig};
 use crate::paths;
 
-/// Where kit refreshes the catalog from.
+/// Where kit refreshes the catalog from, on the forge.
 pub const REMOTE_URL: &str =
-    "https://raw.githubusercontent.com/FacileStudio/kit/main/crates/kit-core/catalog/tools.yml";
+    "https://forge.facile.studio/FacileStudio/kit/raw/branch/main/crates/kit-core/catalog/tools.yml";
 
 /// Reads the catalog. Every input is a field, so tests run offline in a temporary directory.
 pub struct Loader {

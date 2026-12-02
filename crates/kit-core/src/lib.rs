@@ -3,6 +3,7 @@
 pub mod catalog;
 pub mod facile;
 pub mod flathub;
+pub mod forge;
 pub mod listfile;
 pub mod nix;
 pub mod paths;

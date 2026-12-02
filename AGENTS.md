@@ -33,13 +33,17 @@ crates/kit/                    the binary
 install.sh                     bootstrap for kit itself
 scripts/check.sh               the gate
 scripts/cask.sh                the Homebrew cask, written on release
+scripts/forge-release.sh       publishes a release and its files on the forge
 ```
 
 ## The catalog is the product
 
 `crates/kit-core/catalog/tools.yml` is canonical. kit embeds it and refreshes it daily from its
-raw URL on `main`, so adding a tool needs no kit release. Keep one copy: never add a second at
-the repo root.
+raw URL on `main` on the forge, so adding a tool needs no kit release. Keep one copy: never add
+a second at the repo root.
+
+Everything kit fetches comes from https://forge.facile.studio: catalog, releases, source clones
+and skills. Nothing comes from GitHub, which only runs the release build.
 
 ## Rules that are load-bearing
 

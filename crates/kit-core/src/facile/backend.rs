@@ -1,7 +1,7 @@
 use std::ffi::OsString;
 use std::path::PathBuf;
 
-use super::github::Github;
+use super::forge::Forge;
 use super::latest_cache::LatestCache;
 use crate::paths;
 
@@ -32,10 +32,10 @@ impl Env {
     }
 }
 
-/// The Facile tool backend: GitHub releases, source builds, agent skills and the running machine.
+/// The Facile tool backend: forge releases, source builds, agent skills and the running machine.
 pub struct Backend {
     /// The release host.
-    pub github: Github,
+    pub forge: Forge,
     /// The machine.
     pub env: Env,
 }
@@ -44,7 +44,7 @@ impl Backend {
     /// The backend on the real network and machine.
     pub fn from_env() -> std::io::Result<Backend> {
         Ok(Backend {
-            github: Github::default(),
+            forge: Forge::default(),
             env: Env::from_env()?,
         })
     }

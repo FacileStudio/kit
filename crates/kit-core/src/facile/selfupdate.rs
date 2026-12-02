@@ -81,7 +81,7 @@ impl Backend {
             if !is_semver(current) {
                 return Ok(SelfOutcome::SourceBuild(current.to_string()));
             }
-            let tag = self.github.latest_tag(KIT_REPO)?;
+            let tag = self.forge.latest_tag(KIT_REPO)?;
             if !outdated(current, tag.trim_start_matches('v')) {
                 return Ok(SelfOutcome::UpToDate(current.to_string()));
             }
@@ -98,7 +98,7 @@ impl Backend {
     }
 
     fn managed(&self, owner: Owner, current: &str) -> SelfOutcome {
-        let tag = self.github.latest_tag(KIT_REPO).unwrap_or_default();
+        let tag = self.forge.latest_tag(KIT_REPO).unwrap_or_default();
         SelfOutcome::Managed {
             owner,
             behind: outdated(current, tag.trim_start_matches('v')),

@@ -32,7 +32,7 @@ pub struct ToolStatus {
     pub name: String,
     /// One line on what the tool does.
     pub summary: String,
-    /// The GitHub `owner/repo`.
+    /// The forge `owner/repo`.
     pub repo: String,
     /// The installed binary, if it runs.
     pub installed: Option<InstalledTool>,
@@ -88,7 +88,7 @@ impl Backend {
                 .filter(|t| installed.iter().any(|i| i.name == t.name))
                 .map(|t| t.repo.clone()),
         );
-        let latest = self.latest_cache().resolve(&self.github, &repos, now);
+        let latest = self.latest_cache().resolve(&self.forge, &repos, now);
         let kit = self_tool();
         let mut rows = vec![row(&kit, Some(self_row(kit_version)), &latest)];
         for tool in &manifest.tools {

@@ -35,7 +35,7 @@ fn release_backend(home: &Path, tamper: bool) -> Backend {
         archive
     };
     let (b, _) = backend(home, move |_, path, _| match path {
-        "/o/opus/releases/latest" => (200, b"/o/opus/releases/tag/v1.0.0".to_vec()),
+        p if p == super::list_path("o/opus") => (200, super::releases(&["v1.0.0"])),
         p if p.ends_with("/checksums.txt") => (200, sums.clone().into_bytes()),
         p if p.ends_with(&name) => (200, served.clone()),
         _ => (404, Vec::new()),

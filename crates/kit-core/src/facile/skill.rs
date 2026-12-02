@@ -67,11 +67,8 @@ impl Backend {
         if let Ok(body) = fs::read(local) {
             return Some(body);
         }
-        let url = format!(
-            "https://raw.githubusercontent.com/{}/{}/integrations/SKILL.md",
-            tool.repo, tool.branch
-        );
-        self.github.net.get(&url, &[]).ok()
+        let url = crate::forge::raw_url(&tool.repo, &tool.branch, "integrations/SKILL.md");
+        self.forge.net.get(&url, &[]).ok()
     }
 }
 

@@ -121,6 +121,11 @@ jobs:
             "$notes" \
             dist/*.tar.gz dist/checksums.txt
 
+      - name: Publish on the forge
+        env:
+          FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
+        run: sh scripts/forge-release.sh "$GITHUB_REF_NAME" notes.md dist/*.tar.gz dist/checksums.txt
+
   homebrew:
     needs: release
     if: ${{ !contains(github.ref_name, '-') }}

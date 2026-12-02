@@ -34,7 +34,7 @@ impl Backend {
         r: &dyn Reporter,
     ) -> Result<Vec<PathBuf>, FacileError> {
         let tag = if version.is_empty() {
-            self.github.latest_tag(&tool.repo)?
+            self.forge.latest_tag(&tool.repo)?
         } else {
             version.to_string()
         };
@@ -42,9 +42,9 @@ impl Backend {
         let archive = archive_name(&tool.asset, ver);
         let (os, arch) = platform();
         r.step(&format!("Downloading {} {ver} for {os}/{arch}", tool.bin));
-        let blob = self.github.release_asset(&tool.repo, &tag, &archive)?;
+        let blob = self.forge.release_asset(&tool.repo, &tag, &archive)?;
         let sums = self
-            .github
+            .forge
             .release_asset(&tool.repo, &tag, "checksums.txt")?;
         verify_checksum(&blob, &archive, &String::from_utf8_lossy(&sums))?;
         tool.bin_list()

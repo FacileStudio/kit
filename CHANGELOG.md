@@ -7,6 +7,22 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 
 ## [Unreleased]
 
+### Changed
+
+- kit fetches everything from https://forge.facile.studio instead of GitHub: the catalog,
+  release archives, the latest-release lookup, source clones and agent skills. `install.sh`
+  downloads kit from the forge too.
+- The latest release is the highest version among a repo's published releases, not the forge's
+  newest-by-date, so imported releases sharing one date no longer pick an old tag.
+- The release API token is `KIT_FORGE_TOKEN`, then `FORGE_TOKEN`. `GH_TOKEN`, `GITHUB_TOKEN`
+  and `gh auth token` are no longer read.
+- A failed download is retried on server errors and then reported. The GitHub API fallback is
+  gone.
+
+### Added
+
+- `scripts/forge-release.sh` publishes a release on the forge. The GitHub release job runs it.
+
 ## [0.3.0] - 2026-12-02
 
 ### Added

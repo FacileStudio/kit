@@ -51,7 +51,7 @@ pub struct DelArgs {
 /// `kit list`.
 #[derive(Debug, Clone, Default, Args)]
 pub struct ListArgs {
-    /// Ask GitHub for the latest Facile releases now instead of using the daily cache
+    /// Ask the forge for the latest Facile releases now instead of using the daily cache
     #[arg(long)]
     pub check: bool,
     /// Also show every Facile catalog tool the list does not name

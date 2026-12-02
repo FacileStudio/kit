@@ -8,7 +8,7 @@ pub struct Tool {
     pub name: String,
     /// One line on what the tool does.
     pub summary: String,
-    /// The GitHub `owner/repo`.
+    /// The forge `owner/repo`.
     pub repo: String,
     /// The branch a source build checks out.
     pub branch: String,

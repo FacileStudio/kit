@@ -2,11 +2,11 @@ use std::fs;
 use std::time::{Duration, SystemTime};
 
 use super::super::{check_bin_dir, check_copies, check_shadow, check_staged, LatestCache};
-use super::{github, stub_binary};
+use super::{forge, list_path, releases, stub_binary};
 
 fn redirect(_: &str, path: &str, _: &[(&str, String)]) -> (u16, Vec<u8>) {
     match path {
-        "/o/a/releases/latest" => (200, b"/o/a/releases/tag/v2.0.0".to_vec()),
+        p if p == list_path("o/a") => (200, releases(&["v2.0.0"])),
         _ => (404, Vec::new()),
     }
 }
@@ -16,9 +16,9 @@ fn latest_cache_answers_fresh_entries_without_the_network() {
     let dir = tempfile::tempdir().unwrap();
     let cache = LatestCache::in_dir(dir.path().to_path_buf());
     let now = SystemTime::now();
-    let (gh, calls) = github(redirect);
-    assert_eq!(cache.resolve(&gh, &["o/a".into()], now)["o/a"], "v2.0.0");
-    assert_eq!(cache.resolve(&gh, &["o/a".into()], now)["o/a"], "v2.0.0");
+    let (fg, calls) = forge(redirect);
+    assert_eq!(cache.resolve(&fg, &["o/a".into()], now)["o/a"], "v2.0.0");
+    assert_eq!(cache.resolve(&fg, &["o/a".into()], now)["o/a"], "v2.0.0");
     assert_eq!(
         calls.lock().unwrap().len(),
         1,
@@ -32,18 +32,18 @@ fn latest_cache_refreshes_after_a_day_and_never_caches_a_failure() {
     let dir = tempfile::tempdir().unwrap();
     let cache = LatestCache::in_dir(dir.path().to_path_buf());
     let now = SystemTime::now();
-    let (gh, calls) = github(redirect);
-    cache.resolve(&gh, &["o/a".into(), "o/missing".into()], now);
+    let (fg, calls) = forge(redirect);
+    cache.resolve(&fg, &["o/a".into(), "o/missing".into()], now);
     let later = now + Duration::from_secs(25 * 60 * 60);
-    let got = cache.resolve(&gh, &["o/a".into(), "o/missing".into()], later);
+    let got = cache.resolve(&fg, &["o/a".into(), "o/missing".into()], later);
     assert_eq!(got["o/missing"], "");
-    let heads = calls
+    let asked = calls
         .lock()
         .unwrap()
         .iter()
-        .filter(|c| c.starts_with("HEAD /o/a/"))
+        .filter(|c| c.contains("/repos/o/a/releases"))
         .count();
-    assert_eq!(heads, 2, "a day-old entry must be asked again");
+    assert_eq!(asked, 2, "a day-old entry must be asked again");
 }
 
 #[test]

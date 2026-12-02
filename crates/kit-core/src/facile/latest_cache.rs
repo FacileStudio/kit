@@ -4,9 +4,9 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 
-use super::github::Github;
+use super::forge::Forge;
 
-/// How long a cached tag answers before kit asks GitHub again.
+/// How long a cached tag answers before kit asks the forge again.
 pub const LATEST_MAX_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -15,7 +15,7 @@ struct Entry {
     checked: u64,
 }
 
-/// The daily cache of latest release tags in `latest.json`, for listings that must not wait on GitHub.
+/// The daily cache of latest release tags in `latest.json`, for listings that must not wait on the forge.
 ///
 /// `update` never reads it: the decision to download compares against the live tag.
 #[derive(Debug, Clone)]
@@ -52,7 +52,7 @@ impl LatestCache {
     /// Every repo mapped to its latest tag: fresh entries from the file, the rest resolved and saved.
     pub fn resolve(
         &self,
-        github: &Github,
+        forge: &Forge,
         repos: &[String],
         now: SystemTime,
     ) -> HashMap<String, String> {
@@ -65,7 +65,7 @@ impl LatestCache {
             .cloned()
             .collect();
         if !missing.is_empty() {
-            store(&mut entries, github.latest(&missing), at);
+            store(&mut entries, forge.latest(&missing), at);
             self.write(&entries);
         }
         repos
@@ -79,14 +79,14 @@ impl LatestCache {
             .collect()
     }
 
-    /// Asks GitHub for every repo now, whatever the age of its entry, and saves the answers.
+    /// Asks the forge for every repo now, whatever the age of its entry, and saves the answers.
     pub fn refresh(
         &self,
-        github: &Github,
+        forge: &Forge,
         repos: &[String],
         now: SystemTime,
     ) -> HashMap<String, String> {
-        let fresh = github.latest(repos);
+        let fresh = forge.latest(repos);
         let mut entries = self.read();
         store(&mut entries, fresh.clone(), now_secs(now));
         self.write(&entries);

@@ -1,16 +1,14 @@
 use std::fs;
 
 use super::super::{Owner, Quiet, SelfOptions, SelfOutcome};
-use super::{backend, stub_binary};
+use super::{backend, list_path, releases, stub_binary};
 use crate::catalog::Tool;
 
 #[test]
 fn self_update_leaves_a_current_kit_and_a_source_build_alone() {
     let home = tempfile::tempdir().unwrap();
     let (b, _) = backend(home.path(), |_, path, _| match path {
-        "/FacileStudio/kit/releases/latest" => {
-            (200, b"/FacileStudio/kit/releases/tag/v0.1.0".to_vec())
-        }
+        p if p == list_path("FacileStudio/kit") => (200, releases(&["v0.1.0"])),
         _ => (404, Vec::new()),
     });
     let exe = stub_binary(&home.path().join("bin"), "kit", "kit 0.1.0");

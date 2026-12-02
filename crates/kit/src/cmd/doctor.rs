@@ -75,7 +75,7 @@ fn report_self(ctx: &Ctx, backend: &Backend) {
     let repos = [KIT_REPO.to_string()];
     let latest = backend
         .latest_cache()
-        .resolve(&backend.github, &repos, SystemTime::now());
+        .resolve(&backend.forge, &repos, SystemTime::now());
     let tag = latest
         .get(KIT_REPO)
         .map(|t| t.trim_start_matches('v'))

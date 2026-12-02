@@ -115,7 +115,7 @@ marked `available` when it is not installed.
 ```text
 Usage: kit list [OPTIONS]
 
-      --check          Ask GitHub for the latest Facile releases now instead of using the daily cache
+      --check          Ask the forge for the latest Facile releases now instead of using the daily cache
   -a, --all            Also show every Facile catalog tool the list does not name
 ```
 

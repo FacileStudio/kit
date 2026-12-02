@@ -94,7 +94,7 @@ fn check_one(tool: &Tool, dir: &Path, tag_of: TagFn) -> Check {
 /// The tools that need a download, in input order. Checks run in parallel.
 ///
 /// A missing tool is stale. An installed one whose tag cannot be read is kept: rebuilding a working
-/// binary because GitHub was slow helps nobody.
+/// binary because the forge was slow helps nobody.
 pub fn stale(tools: &[Tool], dir: &Path, tag_of: TagFn, r: &dyn Reporter) -> Vec<Tool> {
     let checks: Vec<Check> = std::thread::scope(|scope| {
         let handles: Vec<_> = tools

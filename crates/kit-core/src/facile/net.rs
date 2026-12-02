@@ -34,27 +34,15 @@ impl HttpError {
     }
 }
 
-/// Where a HEAD request ended after redirects.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Head {
-    /// The final status code.
-    pub status: u16,
-    /// The final URL.
-    pub url: String,
-}
-
 /// The network. Tests swap in a fake so they never leave the machine.
 pub trait Net: Send + Sync {
     /// The body of a 200 answer, capped at 256 MiB.
     fn get(&self, url: &str, headers: &[(&str, String)]) -> Result<Vec<u8>, HttpError>;
-    /// Follows redirects and reports where they ended, whatever the status.
-    fn head(&self, url: &str) -> Result<Head, HttpError>;
 }
 
 /// The real network over blocking HTTPS.
 pub struct UreqNet {
     download: ureq::Agent,
-    probe: ureq::Agent,
 }
 
 impl Default for UreqNet {
@@ -62,9 +50,6 @@ impl Default for UreqNet {
         UreqNet {
             download: ureq::AgentBuilder::new()
                 .timeout(Duration::from_secs(60))
-                .build(),
-            probe: ureq::AgentBuilder::new()
-                .timeout(Duration::from_secs(15))
                 .build(),
         }
     }
@@ -111,15 +96,5 @@ impl Net for UreqNet {
             .read_to_end(&mut body)
             .map_err(|e| transport(url, e.to_string()))?;
         Ok(body)
-    }
-
-    fn head(&self, url: &str) -> Result<Head, HttpError> {
-        match self.probe.head(url).call() {
-            Ok(r) | Err(ureq::Error::Status(_, r)) => Ok(Head {
-                status: r.status(),
-                url: r.get_url().to_string(),
-            }),
-            Err(e) => Err(transport(url, e.to_string())),
-        }
     }
 }

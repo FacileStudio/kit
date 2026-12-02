@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use super::net::base_name;
-use super::{Backend, Env, Github, Head, HttpError, Net};
+use super::{Backend, Env, Forge, HttpError, Net};
 
 mod build_fallback;
 mod cache;
@@ -20,6 +20,20 @@ mod update_more;
 mod version;
 
 pub(super) const HOST: &str = "http://fake";
+
+/// The API path that lists the releases of `repo`.
+pub(super) fn list_path(repo: &str) -> String {
+    format!("/api/v1/repos/{repo}/releases?limit=50")
+}
+
+/// A release list body naming `tags`, in the order given.
+pub(super) fn releases(tags: &[&str]) -> Vec<u8> {
+    let items: Vec<String> = tags
+        .iter()
+        .map(|t| format!(r#"{{"tag_name":"{t}","draft":false,"prerelease":false}}"#))
+        .collect();
+    format!("[{}]", items.join(",")).into_bytes()
+}
 
 type Handler = Box<dyn Fn(&str, &str, &[(&str, String)]) -> (u16, Vec<u8>) + Send + Sync>;
 
@@ -40,19 +54,9 @@ impl Net for FakeNet {
             }),
         }
     }
-
-    fn head(&self, url: &str) -> Result<Head, HttpError> {
-        let path = url.trim_start_matches(HOST).to_string();
-        self.calls.lock().unwrap().push(format!("HEAD {path}"));
-        let (status, body) = (self.handler)("HEAD", &path, &[]);
-        Ok(Head {
-            status,
-            url: format!("{HOST}{}", String::from_utf8_lossy(&body)),
-        })
-    }
 }
 
-pub(super) fn github<F>(handler: F) -> (Github, Arc<Mutex<Vec<String>>>)
+pub(super) fn forge<F>(handler: F) -> (Forge, Arc<Mutex<Vec<String>>>)
 where
     F: Fn(&str, &str, &[(&str, String)]) -> (u16, Vec<u8>) + Send + Sync + 'static,
 {
@@ -61,25 +65,24 @@ where
         handler: Box::new(handler),
         calls: calls.clone(),
     };
-    let mut gh = Github::new(Box::new(net), Box::new(String::new));
-    gh.web = HOST.into();
-    gh.api = HOST.into();
-    gh.retry_delay = Duration::ZERO;
-    (gh, calls)
+    let mut fg = Forge::new(Box::new(net), Box::new(String::new));
+    fg.web = HOST.into();
+    fg.retry_delay = Duration::ZERO;
+    (fg, calls)
 }
 
 pub(super) fn backend<F>(home: &Path, handler: F) -> (Backend, Arc<Mutex<Vec<String>>>)
 where
     F: Fn(&str, &str, &[(&str, String)]) -> (u16, Vec<u8>) + Send + Sync + 'static,
 {
-    let (github, calls) = github(handler);
+    let (forge, calls) = forge(handler);
     let env = Env {
         home: home.to_path_buf(),
         data_home: None,
         path: Default::default(),
         cache_dir: home.join("cache"),
     };
-    (Backend { github, env }, calls)
+    (Backend { forge, env }, calls)
 }
 
 pub(super) fn offline(_: &str, _: &str, _: &[(&str, String)]) -> (u16, Vec<u8>) {

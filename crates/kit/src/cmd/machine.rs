@@ -54,9 +54,9 @@ pub fn latest(
         .filter_map(|i| manifest.get(&i.name).map(|t| t.repo.clone()))
         .collect();
     if live {
-        return backend.github.latest(&repos);
+        return backend.forge.latest(&repos);
     }
     backend
         .latest_cache()
-        .resolve(&backend.github, &repos, SystemTime::now())
+        .resolve(&backend.forge, &repos, SystemTime::now())
 }

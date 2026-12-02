@@ -66,7 +66,7 @@ impl Backend {
     /// The comparison uses the live latest tag, never the daily cache.
     pub fn update(&self, tools: &[Tool], opts: &UpdateOptions, r: &dyn Reporter) -> Results {
         let (candidates, mut results) = split_foreign(tools, &opts.bin_dir, r);
-        let tag_of = |repo: &str| self.github.latest_tag(repo);
+        let tag_of = |repo: &str| self.forge.latest_tag(repo);
         let todo = if opts.force {
             candidates
         } else {

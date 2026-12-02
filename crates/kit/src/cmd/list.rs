@@ -80,10 +80,10 @@ fn tags(backend: &Backend, manifest: &Manifest, machine: &Machine, live: bool) -
     let installed = machine.facile.iter().filter_map(|i| manifest.get(&i.name));
     repos.extend(installed.map(|t| t.repo.clone()));
     if live {
-        return backend.github.latest(&repos);
+        return backend.forge.latest(&repos);
     }
     let now = std::time::SystemTime::now();
-    backend.latest_cache().resolve(&backend.github, &repos, now)
+    backend.latest_cache().resolve(&backend.forge, &repos, now)
 }
 
 fn tag(latest: &Tags, repo: &str) -> String {

@@ -31,7 +31,7 @@ impl Backend {
             )));
         };
         let version = match version {
-            "" => self.github.latest_tag(&tool.repo).unwrap_or_default(),
+            "" => self.forge.latest_tag(&tool.repo).unwrap_or_default(),
             v => v.to_string(),
         };
         need("git", "install git first", &self.env.path)?;
@@ -66,7 +66,7 @@ fn checkout_source(
     };
     r.step(&format!("Fetching the {} source", tool.name));
     let checkout = work.join("src");
-    let url = format!("https://github.com/{}.git", tool.repo);
+    let url = crate::forge::clone_url(&tool.repo);
     let out = Command::new("git")
         .args([
             "clone", "--depth", "1", "--quiet", "--branch", reference, &url,

@@ -88,7 +88,7 @@ lists:
 ## The catalog
 
 kit embeds the catalog (`crates/kit-core/catalog/tools.yml`) and refreshes it once a day from
-`https://raw.githubusercontent.com/FacileStudio/kit/main/crates/kit-core/catalog/tools.yml`.
+`https://forge.facile.studio/FacileStudio/kit/raw/branch/main/crates/kit-core/catalog/tools.yml`.
 The copy lives in `$XDG_CACHE_HOME/kit/tools.yml`. When the network fails, kit uses that copy,
 then the embedded one. A cache older than the running kit binary counts as stale, so a new kit
 never hides its newer catalog behind an old cache.
@@ -106,13 +106,14 @@ never hides its newer catalog behind an old cache.
 | `XDG_CACHE_HOME` | `~/.cache` | Parent of `kit/`, which holds the catalog and release caches |
 | `XDG_STATE_HOME` | `~/.local/state` | Parent of `kit/`, which holds the Nix profile and its record |
 | `XDG_DATA_HOME` | `~/.local/share` | Where kit looks for `mycelium/skills` when it registers skills |
-| `GH_TOKEN` | none | GitHub token for release downloads through the API |
-| `GITHUB_TOKEN` | none | Read when `GH_TOKEN` is unset |
+| `KIT_FORGE_TOKEN` | none | Forge token for the release API, needed only for private repos |
+| `FORGE_TOKEN` | none | Read when `KIT_FORGE_TOKEN` is unset |
 | `NO_COLOR` | none | Any non-empty value turns colors off |
 
-Without either variable kit tries `gh auth token`, then goes on without a token. kit sends the
-token to the GitHub API host only, never to a download host. It uses the API when a release
-download keeps failing with a server error, and when a latest-tag lookup needs it.
+Everything comes from https://forge.facile.studio: the catalog, release archives, source
+clones and agent skills. kit finds a tool's latest release by listing its releases through the
+forge API and taking the highest version, because releases imported from GitHub all carry the
+same date. kit sends the token to API calls only, never to a download.
 
 A source build sets `MISE_IGNORED_CONFIG_PATHS` for the build, with the checkout appended, so
 mise never runs a freshly cloned repo's hooks.

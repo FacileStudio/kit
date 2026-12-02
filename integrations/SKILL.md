@@ -32,7 +32,7 @@ kit add <package>...           Add to the list and install
 kit del <package>...           Remove from the list and uninstall (aliases rm, remove)
 kit sync                       Install what the list names and is missing
 kit list                       Listed packages and their state
-  --check                     Ask GitHub for latest releases now
+  --check                     Ask the forge for latest releases now
   --all                       Also every Facile catalog tool not listed
 kit search <query>...          Find packages in the catalog, Flathub and nixpkgs
 kit check                      Drift between list and machine; exit 1 on drift

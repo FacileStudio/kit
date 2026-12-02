@@ -12,6 +12,7 @@ set -eu
 # shellcheck disable=SC3040
 set -o pipefail 2>/dev/null || true
 
+FORGE="https://forge.facile.studio"
 REPO="FacileStudio/kit"
 BIN="kit"
 PATH_MARKER='# kit installer'
@@ -116,11 +117,10 @@ prepare_bin_dir() {
   [ -w "$BIN_DIR" ] || die "$BIN_DIR is not writable"
 }
 
-# latest_tag follows the /releases/latest redirect, so it needs no GitHub API token and hits no rate limit.
+# latest_tag asks the forge API for the newest published release, which needs no token for a public repo.
 latest_tag() {
-  curl -fsSLI -o /dev/null -w '%{url_effective}' \
-    "https://github.com/$REPO/releases/latest" 2>/dev/null |
-    sed -n 's#.*/releases/tag/##p'
+  curl -fsSL "$FORGE/api/v1/repos/$REPO/releases/latest" 2>/dev/null |
+    sed -n 's/.*"tag_name":"\([^"]*\)".*/\1/p'
 }
 
 # release_base is the download URL for a tag. KIT_RELEASE_BASE_URL exists only for the installer's own tests.
@@ -128,7 +128,7 @@ release_base() {
   if [ -n "${KIT_RELEASE_BASE_URL:-}" ]; then
     printf '%s/%s' "${KIT_RELEASE_BASE_URL%/}" "$1"
   else
-    printf 'https://github.com/%s/releases/download/%s' "$REPO" "$1"
+    printf '%s/%s/releases/download/%s' "$FORGE" "$REPO" "$1"
   fi
 }
 
@@ -173,7 +173,7 @@ verify_checksum() {
 # install_from_source builds with cargo into a scratch root, then installs the binary like a release would.
 install_from_source() {
   need cargo "install Rust from https://rustup.rs"
-  set -- --git "https://github.com/$REPO" --root "$WORK/root" --locked "$BIN"
+  set -- --git "$FORGE/$REPO" --root "$WORK/root" --locked "$BIN"
   [ -z "$VERSION" ] || set -- --tag "$VERSION" "$@"
 
   info "Building kit from source"

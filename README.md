@@ -7,7 +7,8 @@ match it. It replaces the `facile` installer.
 
 ## What it does
 
-- Installs Facile tools from their GitHub releases, checksum-verified, into `~/.local/bin`
+- Installs Facile tools from their releases on https://forge.facile.studio, checksum-verified,
+  into `~/.local/bin`
 - Installs Flathub apps with Flatpak at user scope
 - Installs Nix packages into one per-user profile, without sudo and without `nix profile`
 - Records every `kit add` and `kit del` in `~/.config/kit/kit.yml`
@@ -24,7 +25,7 @@ match it. It replaces the `facile` installer.
 |---|---|
 | CLI | Rust 2021, clap 4.5, anyhow 1, dialoguer 0.11 |
 | Runtime | kit-core library: ureq 2 with rustls, serde_yaml 0.9, fd-lock 4, thiserror 2 |
-| Deploy | Static musl binaries for Linux, plus macOS builds, from GitHub Releases and a Homebrew cask |
+| Deploy | Static musl binaries for Linux, plus macOS builds, published on the forge, and a Homebrew cask |
 
 ## Install
 
@@ -32,10 +33,10 @@ match it. It replaces the `facile` installer.
 curl -fsSL https://get.facile.studio | sh
 ```
 
-If that host is down, fetch the same script from GitHub:
+If that host is down, fetch the same script from the forge:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/FacileStudio/kit/main/install.sh | sh
+curl -fsSL https://forge.facile.studio/FacileStudio/kit/raw/branch/main/install.sh | sh
 ```
 
 Installs to `~/.local/bin`. Pass `--bin-dir <dir>` to change that, `--source` to build from

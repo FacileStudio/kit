@@ -24,7 +24,7 @@ fn site(files: &[(&str, &str)]) -> (Box<dyn Fetch>, Arc<Mutex<Vec<String>>>) {
     (Box::new(fetch), log)
 }
 
-const RAW: &str = "https://raw.githubusercontent.com";
+const RAW: &str = "https://forge.facile.studio";
 
 #[test]
 fn an_incomplete_single_source_reads_the_repo_facile_toml() {
@@ -32,7 +32,10 @@ fn an_incomplete_single_source_reads_the_repo_facile_toml() {
     let mut l = with_sources(home.path(), "- me/widgets@dev\n");
     let toml =
         "name = \"widgets\"\nrepo = \"me/widgets\"\nbuild = \"rust\"\nbins = [\"a\", \"b\"]\n";
-    let (fetch, log) = site(&[(&format!("{RAW}/me/widgets/dev/facile.toml"), toml)]);
+    let (fetch, log) = site(&[(
+        &format!("{RAW}/me/widgets/raw/branch/dev/facile.toml"),
+        toml,
+    )]);
     l.fetch = fetch;
     let m = l.load().unwrap();
     let w = m.get("widgets").unwrap();
@@ -42,7 +45,7 @@ fn an_incomplete_single_source_reads_the_repo_facile_toml() {
         .lock()
         .unwrap()
         .iter()
-        .any(|u| u.ends_with("/me/widgets/dev/facile.toml")));
+        .any(|u| u.ends_with("/me/widgets/raw/branch/dev/facile.toml")));
 }
 
 #[test]
@@ -50,7 +53,7 @@ fn mise_toml_is_the_fallback_on_master() {
     let home = tempfile::tempdir().unwrap();
     let mut l = with_sources(home.path(), "- me/tool\n");
     let mise = "[tools]\nnode = \"20\"\n[facile]\nname = \"tool\"\nrepo = \"me/tool\"\n";
-    (l.fetch, _) = site(&[(&format!("{RAW}/me/tool/master/mise.toml"), mise)]);
+    (l.fetch, _) = site(&[(&format!("{RAW}/me/tool/raw/branch/master/mise.toml"), mise)]);
     let m = l.load().unwrap();
     assert_eq!(m.get("tool").unwrap().repo, "me/tool");
     assert!(m.load_errors.is_empty(), "{:?}", m.load_errors);
@@ -78,7 +81,10 @@ fn list_sources_are_discovered_and_cached() {
     let toml = "name = \"listed\"\nrepo = \"me/listed\"\n";
     let (fetch, log) = site(&[
         ("https://example.com/repos.txt", "me/listed\n"),
-        (&format!("{RAW}/me/listed/main/facile.toml"), toml),
+        (
+            &format!("{RAW}/me/listed/raw/branch/main/facile.toml"),
+            toml,
+        ),
     ]);
     l.fetch = fetch;
     assert!(l.load().unwrap().get("listed").is_some());

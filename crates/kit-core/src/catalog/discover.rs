@@ -103,9 +103,7 @@ fn probe_branch(
     file: &str,
     branch: &str,
 ) -> Result<Option<Tool>, CatalogError> {
-    let raw = fetch.get(&format!(
-        "https://raw.githubusercontent.com/{repo}/{branch}/{file}"
-    ))?;
+    let raw = fetch.get(&crate::forge::raw_url(repo, branch, file))?;
     let facile = file == "facile.toml";
     let found = if facile {
         facile_toml_probe(&raw)
