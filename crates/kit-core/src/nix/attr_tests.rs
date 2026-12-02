@@ -51,7 +51,12 @@ fn parse_rev_reads_locked_then_revision() {
         parse_rev(r#"{"locked":{},"revision":"bb22"}"#).unwrap(),
         "bb22"
     );
+    assert_eq!(
+        parse_rev(r#"{"locked":{"path":"/x","narHash":"sha256-f/VV+o="}}"#).unwrap(),
+        "sha256-f/VV+o="
+    );
     assert!(parse_rev(r#"{"locked":{"path":"/x"}}"#).is_err());
+    assert!(parse_rev(r#"{"locked":{"narHash":"sha256-a\"b"}}"#).is_err());
     assert!(parse_rev(r#"{"revision":"a\"b"}"#).is_err());
     assert!(parse_rev("not json").is_err());
 }

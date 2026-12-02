@@ -31,29 +31,32 @@ pub fn normalize(attrs: &[String]) -> Result<Vec<String>, NixError> {
     Ok(out)
 }
 
-/// Reads the locked revision from `nix flake metadata --json` output.
+/// Reads what pins the registry nixpkgs from `nix flake metadata --json` output.
+///
+/// A git revision when there is one. A registry that points at a store path, as nix-darwin and
+/// Determinate Nix set it up, has no revision, so its locked NAR hash identifies the content instead.
 pub fn parse_rev(json: &str) -> Result<String, NixError> {
     let meta: serde_json::Value = serde_json::from_str(json)?;
-    let rev = meta
-        .pointer("/locked/rev")
-        .or_else(|| meta.get("revision"))
-        .and_then(|v| v.as_str());
+    let rev = ["/locked/rev", "/revision", "/locked/narHash"]
+        .iter()
+        .find_map(|p| meta.pointer(p).and_then(|v| v.as_str()));
     match rev {
-        Some(r)
-            if !r.is_empty() && r.len() <= 64 && r.chars().all(|c| c.is_ascii_alphanumeric()) =>
-        {
-            Ok(r.to_string())
-        }
+        Some(r) if valid_rev(r) => Ok(r.to_string()),
         _ => Err(NixError::BadOutput(
-            "nix flake metadata nixpkgs has no locked revision".to_string(),
+            "nix flake metadata nixpkgs has no locked revision or NAR hash".to_string(),
         )),
     }
+}
+
+fn valid_rev(rev: &str) -> bool {
+    let allowed = |c: char| c.is_ascii_alphanumeric() || "-+/=".contains(c);
+    !rev.is_empty() && rev.len() <= 128 && rev.chars().all(allowed)
 }
 
 /// The `buildEnv` expression for `attrs`, with a record of `rev` and `attrs` inside the environment.
 pub fn env_expr(rev: &str, attrs: &[String]) -> Result<String, NixError> {
     attrs.iter().try_for_each(|a| validate_attr(a))?;
-    if !rev.chars().all(|c| c.is_ascii_alphanumeric()) {
+    if !valid_rev(rev) {
         return Err(NixError::BadOutput(format!("bad revision {rev:?}")));
     }
     let paths: String = attrs.iter().map(|a| format!("pkgs.{a} ")).collect();
