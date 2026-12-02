@@ -6,23 +6,17 @@ use crate::catalog::{sources_path, sources_paths_in};
 
 #[test]
 fn sources_paths_order_and_fallback() {
-    let home = Path::new("/h");
-    let paths = sources_paths_in(home, &home.join(".config/kit"));
-    let want: Vec<_> = [
-        "/h/.config/kit/config.yml",
-        "/h/.config/kit/config.yaml",
-        "/h/.facile.yml",
-        "/h/.facile.yaml",
-    ]
-    .iter()
-    .map(Path::new)
-    .collect();
+    let paths = sources_paths_in(Path::new("/h/.config/kit"));
+    let want: Vec<_> = ["/h/.config/kit/config.yml", "/h/.config/kit/config.yaml"]
+        .iter()
+        .map(Path::new)
+        .collect();
     assert_eq!(paths, want);
 }
 
 #[test]
 fn sources_paths_respects_xdg() {
-    let paths = sources_paths_in(Path::new("/h"), Path::new("/h/xdg/kit"));
+    let paths = sources_paths_in(Path::new("/h/xdg/kit"));
     assert_eq!(paths[0], Path::new("/h/xdg/kit/config.yml"));
     assert_eq!(paths[1], Path::new("/h/xdg/kit/config.yaml"));
 }
@@ -30,10 +24,12 @@ fn sources_paths_respects_xdg() {
 #[test]
 fn sources_path_prefers_config_yml_when_no_dotfile() {
     let home = tempfile::tempdir().unwrap();
-    let paths = sources_paths_in(home.path(), &home.path().join(".config/kit"));
+    let paths = sources_paths_in(&home.path().join(".config/kit"));
     let legacy = home.path().join(".config/facile");
     fs::create_dir_all(&legacy).unwrap();
     fs::write(legacy.join("config.yml"), "").unwrap();
+    fs::write(home.path().join(".facile.yml"), "").unwrap();
+    fs::write(home.path().join(".facile.yaml"), "").unwrap();
     assert_eq!(sources_path(&paths), None);
     let kit = home.path().join(".config/kit");
     fs::create_dir_all(&kit).unwrap();
@@ -45,7 +41,7 @@ fn sources_path_prefers_config_yml_when_no_dotfile() {
 #[test]
 fn sources_path_finds_yaml_variant() {
     let home = tempfile::tempdir().unwrap();
-    let paths = sources_paths_in(home.path(), &home.path().join(".config/kit"));
+    let paths = sources_paths_in(&home.path().join(".config/kit"));
     let kit = home.path().join(".config/kit");
     fs::create_dir_all(&kit).unwrap();
     fs::write(kit.join("config.yaml"), "").unwrap();

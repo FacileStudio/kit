@@ -27,21 +27,18 @@ pub struct ListSource {
     pub url: String,
 }
 
-/// The sources file candidates under the real home and config directories.
+/// The sources file candidates under the real config directory.
 pub fn sources_paths() -> Vec<PathBuf> {
-    match (paths::home(), paths::config_dir()) {
-        (Ok(home), Ok(config)) => sources_paths_in(&home, &config),
-        _ => Vec::new(),
-    }
+    paths::config_dir()
+        .map(|config| sources_paths_in(&config))
+        .unwrap_or_default()
 }
 
-/// The sources file candidates in priority order: kit's own config, then the home dotfile.
-pub fn sources_paths_in(home: &Path, kit_config: &Path) -> Vec<PathBuf> {
+/// The sources file candidates in priority order, all in kit's own config directory.
+pub fn sources_paths_in(kit_config: &Path) -> Vec<PathBuf> {
     vec![
         kit_config.join("config.yml"),
         kit_config.join("config.yaml"),
-        home.join(".facile.yml"),
-        home.join(".facile.yaml"),
     ]
 }
 

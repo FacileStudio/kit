@@ -24,10 +24,7 @@ fn sources_file_loading() {
     assert_eq!(empty.load_sources().unwrap(), Default::default());
 
     let mut missing = loader(home.path());
-    missing.sources = sources_paths_in(
-        "/nonexistent/deadbeef12345".as_ref(),
-        "/nonexistent/deadbeef12345/.config/kit".as_ref(),
-    );
+    missing.sources = sources_paths_in("/nonexistent/deadbeef12345/.config/kit".as_ref());
     assert_eq!(missing.load_sources().unwrap(), Default::default());
 }
 
@@ -35,24 +32,22 @@ fn sources_file_loading() {
 fn sources_path_priority() {
     let home = tempfile::tempdir().unwrap();
     let h = home.path();
-    let candidates = sources_paths_in(h, &h.join(".config/kit"));
+    let candidates = sources_paths_in(&h.join(".config/kit"));
     write(h, ".config/facile/config.yml", "single: []\n");
+    write(h, ".facile.yml", "single: []\n");
+    write(h, ".facile.yaml", "single: []\n");
     assert_eq!(
         sources_path(&candidates),
         None,
         "the retired facile config is not read"
     );
-    let home_file = write(h, ".facile.yml", "single: []\n");
-    assert_eq!(
-        sources_path(&candidates),
-        Some(home_file),
-        "the home file has priority"
-    );
+    let yaml = write(h, ".config/kit/config.yaml", "single: []\n");
+    assert_eq!(sources_path(&candidates), Some(yaml));
     let kit = write(h, ".config/kit/config.yml", "single: []\n");
     assert_eq!(
         sources_path(&candidates),
         Some(kit),
-        "kit's own config wins over the home file"
+        "config.yml wins over config.yaml"
     );
 }
 
@@ -66,7 +61,7 @@ fn config_yml_with_sources_key() {
         "sources:\n  palette: saravenpi/palette\n  pres: saravenpi/pres\n",
     );
     let mut l = loader(h);
-    l.sources = sources_paths_in(h, &h.join(".config/kit"));
+    l.sources = sources_paths_in(&h.join(".config/kit"));
     let names: Vec<_> = l
         .load_sources()
         .unwrap()

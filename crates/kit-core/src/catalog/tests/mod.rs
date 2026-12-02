@@ -40,6 +40,6 @@ fn write(dir: &Path, name: &str, body: &str) -> PathBuf {
 
 fn with_sources(dir: &Path, body: &str) -> Loader {
     let mut l = loader(dir);
-    l.sources = vec![write(dir, ".facile.yml", body)];
+    l.sources = vec![write(dir, ".config/kit/config.yml", body)];
     l
 }

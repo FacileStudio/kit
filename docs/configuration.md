@@ -48,11 +48,9 @@ exists:
 
 1. `$XDG_CONFIG_HOME/kit/config.yml`
 2. `$XDG_CONFIG_HOME/kit/config.yaml`
-3. `~/.facile.yml`
-4. `~/.facile.yaml`
 
-kit does not read `$XDG_CONFIG_HOME/facile/`, the retired `facile` installer's directory. No file
-means no extra tools.
+kit does not read the retired `facile` installer's files: `~/.facile.yml`, `~/.facile.yaml` and
+`$XDG_CONFIG_HOME/facile/`. No file means no extra tools.
 
 ```yaml
 palette: saravenpi/palette
