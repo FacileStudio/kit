@@ -5,7 +5,7 @@ How the workspace is laid out, how to run the gate, what CI checks, and how a re
 ## Prerequisites
 
 - Rust stable with `rustfmt` and `clippy`. `mise install` sets it up from `mise.toml`.
-- [filet](https://github.com/FacileStudio/filet), which the gate runs last. CI installs v0.21.0.
+- [filet](https://forge.facile.studio/FacileStudio/filet), which the gate runs last. CI installs v0.21.0.
 - lefthook, installed by `mise install` through the `postinstall` hook.
 - Nix, only for the ignored tests that drive a real `nix`.
 

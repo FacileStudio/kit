@@ -46,7 +46,7 @@ cask "kit" do
 
   name "kit"
   desc "Keep one list of Facile tools, Flathub apps and Nix packages, and make the machine match it"
-  homepage "https://github.com/FacileStudio/kit"
+  homepage "https://forge.facile.studio/FacileStudio/kit"
 
   livecheck do
     skip "Auto-generated on release."

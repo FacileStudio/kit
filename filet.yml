@@ -1,5 +1,5 @@
 # kit's coding standard, enforced by filet.
-# https://github.com/FacileStudio/filet
+# https://forge.facile.studio/FacileStudio/filet
 #
 # filet has no Rust rule family, so this is the generic set plus the layout
 # contract. cargo clippy owns everything that needs to understand Rust.
