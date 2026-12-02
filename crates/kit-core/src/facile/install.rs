@@ -129,8 +129,7 @@ pub(crate) fn register_mcp(dest: &Path, r: &dyn Reporter) {
 fn check_requires(tool: &Tool, path: &std::ffi::OsStr) -> Result<(), FacileError> {
     match tool.requires.iter().find(|req| which(req, path).is_none()) {
         Some(req) => Err(FacileError::Install(format!(
-            "{} needs {req} on your PATH: install it first",
-            tool.name
+            "needs {req} on your PATH: install it first"
         ))),
         None => Ok(()),
     }

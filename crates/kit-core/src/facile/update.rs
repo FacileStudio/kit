@@ -81,7 +81,6 @@ impl Backend {
             ..InstallOptions::default()
         };
         for tool in todo {
-            r.step(&format!("Installing {}", tool.name));
             let outcome = match self.install(&tool, &install, r) {
                 Ok(line) => UpdateOutcome::Updated(line),
                 Err(e) => UpdateOutcome::Failed(e),

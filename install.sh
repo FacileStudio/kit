@@ -327,7 +327,6 @@ report() {
 main() {
   setup_colors
   parse_args "$@"
-  info "Installing kit"
   detect_platform
   make_workdir
   prepare_bin_dir

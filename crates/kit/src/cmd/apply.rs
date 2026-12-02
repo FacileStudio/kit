@@ -59,7 +59,6 @@ pub fn facile_opts(ctx: &Ctx, manifest: &Manifest, base: InstallOptions) -> Inst
 
 /// Installs one Facile tool and reports it.
 pub fn install_facile(ctx: &Ctx, backend: &Backend, tool: &Tool, opts: &InstallOptions) -> Done {
-    ctx.ui.step(&format!("Installing {}", tool.name));
     match backend.install(tool, opts, ctx.ui) {
         Ok(line) => {
             let place = format!("{}/{}", ctx.tilde(&ctx.bin_dir), tool.bin_list().join(" "));
@@ -158,6 +157,8 @@ pub fn report_path(ctx: &Ctx) {
 }
 
 /// Fails with one summary line when any package failed. Skipped ones are not failures.
+///
+/// A run over one package prints no summary: its error line already said everything.
 pub fn finish(ctx: &Ctx, done: &[Done]) -> Result<()> {
     let failed: Vec<&str> = done
         .iter()
@@ -167,7 +168,7 @@ pub fn finish(ctx: &Ctx, done: &[Done]) -> Result<()> {
     if failed.is_empty() {
         return Ok(());
     }
-    if !ctx.ui.json() {
+    if !ctx.ui.json() && done.len() > 1 {
         ctx.ui.error(&format!(
             "{} of {} packages failed: {}",
             failed.len(),

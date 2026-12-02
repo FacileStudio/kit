@@ -64,7 +64,7 @@ fn checkout_source(
     } else {
         version
     };
-    r.step("Fetching source");
+    r.step(&format!("Fetching the {} source", tool.name));
     let checkout = work.join("src");
     let url = format!("https://github.com/{}.git", tool.repo);
     let out = Command::new("git")

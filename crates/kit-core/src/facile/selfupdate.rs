@@ -86,7 +86,6 @@ impl Backend {
                 return Ok(SelfOutcome::UpToDate(current.to_string()));
             }
         }
-        r.step("Updating kit");
         let install = InstallOptions {
             source: opts.source,
             no_skill: true,
