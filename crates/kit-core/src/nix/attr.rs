@@ -1,8 +1,9 @@
 use super::state::ENV_RECORD;
 use super::NixError;
 
-const PKGS: &str =
-    "let pkgs = (builtins.getFlake \"nixpkgs\").legacyPackages.${builtins.currentSystem}; in";
+/// nixpkgs from the registry, with unfree packages allowed: naming a package in `kit add` is the consent.
+const PKGS: &str = "let pkgs = import (builtins.getFlake \"nixpkgs\").outPath \
+    { system = builtins.currentSystem; config.allowUnfree = true; }; in";
 const MAX_LEN: usize = 200;
 
 /// Checks that `attr` is a dotted attribute path safe to splice into a Nix expression.

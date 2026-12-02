@@ -57,6 +57,10 @@ pub fn backends(ctx: &Ctx, report: &mut Report) {
             file.nix.len()
         );
         report.problem(finding(message, vec![hint_for(Source::Nix).into()]));
+    } else if let Some((warning, export)) =
+        installed::nix_path_gap().filter(|_| !file.nix.is_empty())
+    {
+        report.problem(finding(warning, vec![export]));
     }
 }
 

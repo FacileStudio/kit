@@ -19,6 +19,13 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 - A failed download is retried on server errors and then reported. The GitHub API fallback is
   gone.
 
+### Fixed
+
+- Unfree Nix packages such as `claude-code` install. kit imports nixpkgs with
+  `allowUnfree = true`: naming a package in `kit add` is the consent.
+- kit warns after building its Nix profile, and `kit doctor` reports, when
+  `~/.local/state/kit/nix-profile/bin` is not on PATH. Before, only `kit setup nix` said so.
+
 ### Added
 
 - `scripts/forge-release.sh` publishes a release on the forge. The GitHub release job runs it.

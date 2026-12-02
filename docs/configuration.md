@@ -131,8 +131,9 @@ export PATH="$HOME/.local/state/kit/nix-profile/bin:$PATH"
 ```
 
 - Each sync builds one `buildEnv` of the whole `nix:` list with `nix build --impure --profile`,
-  from the `nixpkgs` your flake registry names.
-- kit records the nixpkgs revision and the attribute list in `$XDG_STATE_HOME/kit/nix.json`.
+  from the `nixpkgs` your flake registry names, with unfree packages allowed.
+- kit records the nixpkgs revision, or the NAR hash when the registry points at a store path as
+  nix-darwin and Determinate Nix set it up, and the attribute list in `$XDG_STATE_HOME/kit/nix.json`.
   `kit sync` rebuilds only when the list or the registry revision changed.
 - After each build kit keeps the last 10 generations with
   `nix-env -p <profile> --delete-generations +10`. Garbage collection run by root does not

@@ -129,6 +129,10 @@ pub fn sync_nix(
     match nix.sync(attrs) {
         Ok(built) => {
             ctx.ui.success(&built_line(&built.rev));
+            if let Some((warning, export)) = backends::nix_path_gap() {
+                ctx.ui.warn(&warning);
+                ctx.ui.hint(&export);
+            }
             Ok(mark(state, ""))
         }
         Err(e) => {

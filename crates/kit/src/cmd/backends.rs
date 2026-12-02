@@ -1,8 +1,9 @@
 use anyhow::Result;
-use kit_core::facile::which;
+use kit_core::facile::{on_path, tilde, which};
 use kit_core::flathub::Flatpak;
 use kit_core::listfile::Source;
 use kit_core::nix::Nix;
+use kit_core::paths;
 
 use crate::ui::Ui;
 
@@ -47,4 +48,17 @@ pub fn skipped(ui: &Ui, source: Source, count: usize) {
     };
     ui.warn(&format!("{tool} is not installed, skipping {count} {noun}"));
     ui.hint(hint_for(source));
+}
+
+/// When the bin directory of kit's Nix profile is missing from PATH: the warning and the line that fixes it.
+pub fn nix_path_gap() -> Option<(String, String)> {
+    let bin = paths::state_dir().ok()?.join("nix-profile").join("bin");
+    if on_path(&bin, &std::env::var_os("PATH").unwrap_or_default()) {
+        return None;
+    }
+    let shown = paths::home().map_or_else(|_| bin.display().to_string(), |home| tilde(&bin, &home));
+    Some((
+        format!("{shown} is not on your PATH, so the Nix packages kit installs do not run"),
+        format!("export PATH=\"{}:$PATH\"", bin.display()),
+    ))
 }

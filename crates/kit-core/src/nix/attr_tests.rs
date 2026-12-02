@@ -66,7 +66,8 @@ fn env_expr_is_exact() {
     let expr = env_expr("abc", &["hello".into(), "python3Packages.foo".into()]).unwrap();
     assert_eq!(
         expr,
-        "let pkgs = (builtins.getFlake \"nixpkgs\").legacyPackages.${builtins.currentSystem}; in \
+        "let pkgs = import (builtins.getFlake \"nixpkgs\").outPath \
+         { system = builtins.currentSystem; config.allowUnfree = true; }; in \
          pkgs.buildEnv { name = \"kit-env\"; paths = [ pkgs.hello pkgs.python3Packages.foo \
          (pkgs.writeTextDir \"share/kit/env.json\" (builtins.toJSON { rev = \"abc\"; \
          attrs = [ \"hello\" \"python3Packages.foo\" ]; })) ]; }"
@@ -79,7 +80,8 @@ fn env_expr_is_exact() {
 fn exists_expr_is_exact() {
     assert_eq!(
         exists_expr("python3Packages.foo").unwrap(),
-        "let pkgs = (builtins.getFlake \"nixpkgs\").legacyPackages.${builtins.currentSystem}; in \
+        "let pkgs = import (builtins.getFlake \"nixpkgs\").outPath \
+         { system = builtins.currentSystem; config.allowUnfree = true; }; in \
          pkgs ? python3Packages.foo"
     );
     assert!(exists_expr("a b").is_err());
