@@ -50,10 +50,10 @@ pub fn skipped(ui: &Ui, source: Source, count: usize) {
     ui.hint(hint_for(source));
 }
 
-/// When the bin directory of kit's Nix profile is missing from PATH: the warning and the line that fixes it.
+/// When the bin directory of kit's Nix profile holds programs but is missing from PATH: the warning and the fix.
 pub fn nix_path_gap() -> Option<(String, String)> {
     let bin = paths::state_dir().ok()?.join("nix-profile").join("bin");
-    if on_path(&bin, &std::env::var_os("PATH").unwrap_or_default()) {
+    if !bin.is_dir() || on_path(&bin, &std::env::var_os("PATH").unwrap_or_default()) {
         return None;
     }
     let shown = paths::home().map_or_else(|_| bin.display().to_string(), |home| tilde(&bin, &home));

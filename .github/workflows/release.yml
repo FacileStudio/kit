@@ -124,7 +124,12 @@ jobs:
       - name: Publish on the forge
         env:
           FORGE_TOKEN: ${{ secrets.FORGE_TOKEN }}
-        run: sh scripts/forge-release.sh "$GITHUB_REF_NAME" notes.md dist/*.tar.gz dist/checksums.txt
+        run: |
+          if [ -z "$FORGE_TOKEN" ]; then
+            echo "::warning::FORGE_TOKEN is not set: publish this release on the forge with scripts/forge-release.sh"
+            exit 0
+          fi
+          sh scripts/forge-release.sh "$GITHUB_REF_NAME" notes.md dist/*.tar.gz dist/checksums.txt
 
   homebrew:
     needs: release

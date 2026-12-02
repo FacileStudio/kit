@@ -24,7 +24,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 - Unfree Nix packages such as `claude-code` install. kit imports nixpkgs with
   `allowUnfree = true`: naming a package in `kit add` is the consent.
 - kit warns after building its Nix profile, and `kit doctor` reports, when
-  `~/.local/state/kit/nix-profile/bin` is not on PATH. Before, only `kit setup nix` said so.
+  `~/.local/state/kit/nix-profile/bin` holds programs and is not on PATH. Before, only `kit setup nix` said so.
 
 ### Added
 
