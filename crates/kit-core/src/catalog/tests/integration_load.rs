@@ -36,8 +36,12 @@ fn sources_path_priority() {
     let home = tempfile::tempdir().unwrap();
     let h = home.path();
     let candidates = sources_paths_in(h, &h.join(".config/kit"));
-    let legacy = write(h, ".config/facile/sources.yml", "single: []\n");
-    assert_eq!(sources_path(&candidates), Some(legacy));
+    write(h, ".config/facile/config.yml", "single: []\n");
+    assert_eq!(
+        sources_path(&candidates),
+        None,
+        "the retired facile config is not read"
+    );
     let home_file = write(h, ".facile.yml", "single: []\n");
     assert_eq!(
         sources_path(&candidates),
@@ -48,7 +52,7 @@ fn sources_path_priority() {
     assert_eq!(
         sources_path(&candidates),
         Some(kit),
-        "kit's own config wins over the legacy files"
+        "kit's own config wins over the home file"
     );
 }
 
@@ -58,7 +62,7 @@ fn config_yml_with_sources_key() {
     let h = home.path();
     write(
         h,
-        ".config/facile/config.yml",
+        ".config/kit/config.yml",
         "sources:\n  palette: saravenpi/palette\n  pres: saravenpi/pres\n",
     );
     let mut l = loader(h);

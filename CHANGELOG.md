@@ -7,6 +7,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 
 ## [Unreleased]
 
+### Removed
+
+- kit no longer reads extra tool sources from the retired `facile` directory
+  (`~/.config/facile/config.yml`, `config.yaml`, `sources.yml` and `sources.yaml`). Move them to
+  `~/.config/kit/config.yml`.
+
 ## [0.4.0] - 2026-12-02
 
 ### Changed

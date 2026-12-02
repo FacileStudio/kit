@@ -50,12 +50,8 @@ exists:
 2. `$XDG_CONFIG_HOME/kit/config.yaml`
 3. `~/.facile.yml`
 4. `~/.facile.yaml`
-5. `$XDG_CONFIG_HOME/facile/config.yml`
-6. `$XDG_CONFIG_HOME/facile/config.yaml`
-7. `$XDG_CONFIG_HOME/facile/sources.yml`
-8. `$XDG_CONFIG_HOME/facile/sources.yaml`
 
-Items 3 to 8 are the files the retired `facile` read, so an existing setup keeps working. No file
+kit does not read `$XDG_CONFIG_HOME/facile/`, the retired `facile` installer's directory. No file
 means no extra tools.
 
 ```yaml

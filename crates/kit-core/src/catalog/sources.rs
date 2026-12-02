@@ -35,20 +35,13 @@ pub fn sources_paths() -> Vec<PathBuf> {
     }
 }
 
-/// The sources file candidates in priority order: kit's own config, then facile's legacy files.
-///
-/// `kit_config` is kit's config directory; facile's legacy directory is its sibling `facile`.
+/// The sources file candidates in priority order: kit's own config, then the home dotfile.
 pub fn sources_paths_in(home: &Path, kit_config: &Path) -> Vec<PathBuf> {
-    let legacy = kit_config.parent().unwrap_or(kit_config).join("facile");
     vec![
         kit_config.join("config.yml"),
         kit_config.join("config.yaml"),
         home.join(".facile.yml"),
         home.join(".facile.yaml"),
-        legacy.join("config.yml"),
-        legacy.join("config.yaml"),
-        legacy.join("sources.yml"),
-        legacy.join("sources.yaml"),
     ]
 }
 
