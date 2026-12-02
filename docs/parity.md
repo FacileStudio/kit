@@ -9,12 +9,12 @@ lives in `crates/kit/src`; a name in `kit-core` lives in `crates/kit-core/src`.
 
 | Status | Go tests |
 |---|---|
-| Ported | 66 |
-| Out of scope: login | 27 |
+| Ported | 65 |
+| Out of scope: login | 28 |
 | Not ported | 0 |
 
-Login stays in `facile`: `facile login` and `facile logout` still serve porte's device
-exchange, so `internal/authflow` and `internal/credstore` have no Rust counterpart.
+`facile` is retired and kit does not sign in: each tool has its own `login` command, so
+`internal/authflow` and `internal/credstore` have no Rust counterpart.
 
 ## `cmd/doctor_sources_test.go`
 
@@ -195,7 +195,7 @@ exchange, so `internal/authflow` and `internal/credstore` have no Rust counterpa
 | `TestCacheIsStaleOnceTheBinaryIsNewer` | kit-core `catalog::tests::manifest::cache_is_stale_once_the_binary_is_newer` |
 | `TestFacileCatalogOverridesEverything` | kit-core `catalog::tests::manifest::kit_catalog_overrides_everything`, plus `kit_catalog_wins_over_facile_catalog` |
 | `TestAMissingOverrideFallsBackToEmbedded` | kit-core `catalog::tests::manifest::a_missing_override_falls_back_to_embedded` |
-| `TestEmbeddedSSOCodeFlowsAreOnThePorteContract` | kit-core `catalog::tests::manifest::embedded_sso_code_flows_are_on_the_porte_contract` |
+| `TestEmbeddedSSOCodeFlowsAreOnThePorteContract` | out of scope: login |
 | `TestSonarTheFirstMCPToolDeclaresTheInstallHook` | kit-core `catalog::tests::manifest::sonar_the_first_mcp_tool_declares_the_install_hook` |
 | `TestOneManifestDeclaresEveryBinaryOfARepo` | kit-core `catalog::tests::manifest::one_manifest_declares_every_binary_of_a_repo` |
 | `TestASingleBinStillProducesOneEntry` | kit-core `catalog::tests::manifest::a_single_bin_still_produces_one_entry` |
@@ -233,7 +233,7 @@ backends, name resolution and the new commands.
 |---|---|
 | `catalog::tests::discover` | `an_incomplete_single_source_reads_the_repo_facile_toml`, `an_unreachable_list_is_a_load_error`, `a_repo_with_no_config_falls_back_to_defaults_or_errors_without_a_name`, `list_sources_are_discovered_and_cached`, `live_fetch_reaches_the_catalog_on_main`, `mise_toml_is_the_fallback_on_master` |
 | `catalog::tests::integration_load` | `load_keeps_a_parse_error_in_load_errors` |
-| `catalog::tests::load` | `a_catalog_with_an_unknown_key_still_parses`, `a_catalog_with_no_tools_is_an_error`, `a_fetched_catalog_is_cached_and_used`, `a_fresh_cache_skips_the_network`, `a_stale_cache_beats_the_embedded_copy_when_offline`, `refresh_fails_loudly_when_offline_and_load_does_not`, `the_auth_block_survives_a_write`, `the_embedded_catalog_lists_every_suite_tool` |
+| `catalog::tests::load` | `a_catalog_with_an_unknown_key_still_parses`, `a_catalog_with_no_tools_is_an_error`, `a_fetched_catalog_is_cached_and_used`, `a_fresh_cache_skips_the_network`, `a_stale_cache_beats_the_embedded_copy_when_offline`, `refresh_fails_loudly_when_offline_and_load_does_not`, `the_catalog_survives_a_write`, `the_embedded_catalog_lists_every_suite_tool` |
 | `catalog::tests::sources_parse_more` | `empty_and_broken_files` |
 | `cmd::tests` | `help_lines_follow_the_wording_rules` |
 | `crates/kit/tests` (end to end) | `a_bare_name_without_nix_names_kit_setup_nix`, `add_takes_comma_lists_and_dedupes`, `add_then_del_round_trips_the_list_file`, `check_exits_one_on_drift_and_zero_when_clean`, `check_reports_an_unlisted_flatpak_as_extra`, `clean_asks_first_and_refuses_without_a_terminal`, `del_of_an_unlisted_name_says_so`, `kit_refuses_to_add_or_remove_itself`, `list_json_has_one_section_per_source_with_kit_first`, `many_matches_without_a_terminal_fail_with_the_candidates`, `sync_installs_only_what_is_missing`, `sync_quiet_skips_missing_backends_with_one_hint_each`, `undo_is_nix_only`, `version_prints_one_line_both_ways` |

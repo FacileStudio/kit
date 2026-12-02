@@ -36,9 +36,6 @@ pub struct Tool {
     /// The regex that extracts the version from that output.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub version_pattern: String,
-    /// The login description, kept as opaque data: kit does not log in.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub auth: Option<serde_yaml::Value>,
 }
 
 impl Tool {

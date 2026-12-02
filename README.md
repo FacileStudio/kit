@@ -3,7 +3,7 @@
 kit installs things and remembers them in a list.
 
 It keeps one list file of Facile tools, Flathub apps and Nix packages, and makes the machine
-match it. It replaces the `facile` installer for everything except sign-in.
+match it. It replaces the `facile` installer.
 
 ## What it does
 
@@ -88,7 +88,7 @@ the rest.
 
 ## What kit does not do
 
-- Sign-in. `facile login` and `facile logout` still do that.
+- Sign-in. Each tool signs in with its own `login` command.
 - mise, apt or Homebrew backends. kit does not manage system packages.
 - Sync the list between machines. Copy the file, or keep it in your dotfiles.
 - Run sudo or edit your shell files. It prints the line to add instead.

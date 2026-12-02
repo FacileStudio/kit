@@ -85,7 +85,6 @@ impl SingleSource {
             requires: self.requires.clone(),
             version_cmd: self.version_cmd.clone(),
             version_pattern: self.version_pattern.clone(),
-            auth: None,
         }
     }
 

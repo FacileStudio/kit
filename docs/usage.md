@@ -81,8 +81,8 @@ A bare name that only Nix could answer fails on a machine without Nix and tells 
 
 Removes packages from the list file, then uninstalls them. Aliases: `rm`, `remove`,
 `uninstall`. A Facile tool is removed from the bin directory only. A Nix package goes away when
-kit rebuilds its profile without it. A Facile tool that an older `facile` installed and the list
-does not name can still be removed this way.
+kit rebuilds its profile without it. A Facile tool that the retired `facile` installed and the
+list does not name can still be removed this way.
 
 ```text
 Usage: kit del [OPTIONS] <package>...

@@ -3,7 +3,7 @@ name: kit
 description: >
   Facile package manager. Use when the user asks to install, remove, update,
   or list a Facile tool, a Flathub app or a Nix package, to set up a machine
-  from a list, to check drift, or mentions kit, kit.yml or facile install.
+  from a list, to check drift, or mentions kit or kit.yml.
 ---
 
 # kit: Facile package manager
@@ -16,7 +16,7 @@ List file: `~/.config/kit/kit.yml` (or `--file`, or `KIT_FILE`)
 Use when the user wants a tool installed or removed and wants the machine to remember it.
 Triggers: "install sablier", "add a Facile tool", "install firefox from Flathub", "install
 ripgrep with nix", "update my tools", "what is installed", "set up this machine", "kit sync",
-"kit.yml", "facile install"
+"kit.yml"
 
 ## Commands
 
@@ -57,6 +57,6 @@ Global: --file <path>  --bin-dir <dir>  --json  --no-color  -q  -v
   `clean`, `dump` and `setup nix` refuse, and an ambiguous name fails with the candidates
 - Prefer an explicit `source:id` when a name could match several sources
 - Never edit `kit.yml` while a kit command runs; use `kit add` and `kit del`
-- Sign-in is not kit: use `facile login`
+- Sign-in is not kit: use the tool's own `login` command
 - kit never runs sudo and never edits shell files; relay the PATH line it prints to the user
 - Run `kit <command> --help` for exact syntax when unsure

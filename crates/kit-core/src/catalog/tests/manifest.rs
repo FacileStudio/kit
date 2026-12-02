@@ -68,30 +68,6 @@ fn kit_catalog_wins_over_facile_catalog() {
 }
 
 #[test]
-fn embedded_sso_code_flows_are_on_the_porte_contract() {
-    let m = Manifest::parse(EMBEDDED).unwrap();
-    for tool in &m.tools {
-        let Some(sso) = tool.auth.as_ref().and_then(|a| a.get("sso")) else {
-            continue;
-        };
-        let field = |k: &str| {
-            sso.get(k)
-                .and_then(|v| v.as_str())
-                .unwrap_or("")
-                .to_string()
-        };
-        if field("callbackWith") != "code" {
-            continue;
-        }
-        assert_eq!(field("portParam"), "port", "{}", tool.name);
-        assert_eq!(field("stateParam"), "cli_state", "{}", tool.name);
-        assert!(field("extraParams").contains("flow=cli"), "{}", tool.name);
-        assert_eq!(field("callbackPath"), "/", "{}", tool.name);
-        assert!(!field("exchangePath").is_empty(), "{}", tool.name);
-    }
-}
-
-#[test]
 fn sonar_the_first_mcp_tool_declares_the_install_hook() {
     let m = Manifest::parse(EMBEDDED).unwrap();
     assert!(m.mcp.iter().any(|n| n == "sonar"), "got {:?}", m.mcp);

@@ -29,11 +29,10 @@ fn a_catalog_with_no_tools_is_an_error() {
 }
 
 #[test]
-fn the_auth_block_survives_a_write() {
+fn the_catalog_survives_a_write() {
     let m = Manifest::parse(EMBEDDED).unwrap();
     let again = Manifest::parse(&serde_yaml::to_string(&m).unwrap()).unwrap();
     assert_eq!(m.tools, again.tools);
-    assert!(again.get("opus").and_then(|t| t.auth.as_ref()).is_some());
 }
 
 #[test]

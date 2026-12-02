@@ -5,10 +5,9 @@ The Facile package manager. Rust, one binary over one library, no server.
 ## What it is
 
 `kit` installs Facile tools, Flathub apps and Nix packages, and remembers them in one list file
-(`~/.config/kit/kit.yml`). `kit sync` makes a machine match the list. It replaces the install
-half of `facile`: each product repo's `install.sh` shim bootstraps kit and runs
-`kit add <tool>`. Sign-in is not here: `facile login` and `facile logout` stay in
-FacileStudio/facile.
+(`~/.config/kit/kit.yml`). `kit sync` makes a machine match the list. It replaces the `facile`
+installer, which is retired: each product repo's `install.sh` shim bootstraps kit and runs
+`kit add <tool>`. Sign-in is not here: each tool signs in with its own `login` command.
 
 The normative rules live in `~/.mycelium/memory/standards/cli.md`, synced to every machine by
 mycelium. When this repo and that document disagree, the document wins.
@@ -40,8 +39,7 @@ scripts/cask.sh                the Homebrew cask, written on release
 
 `crates/kit-core/catalog/tools.yml` is canonical. kit embeds it and refreshes it daily from its
 raw URL on `main`, so adding a tool needs no kit release. Keep one copy: never add a second at
-the repo root. The `auth:` block is parsed and written back but unused here; it stays correct
-for `facile login`.
+the repo root.
 
 ## Rules that are load-bearing
 

@@ -55,7 +55,7 @@ exists:
 7. `$XDG_CONFIG_HOME/facile/sources.yml`
 8. `$XDG_CONFIG_HOME/facile/sources.yaml`
 
-Items 3 to 8 are the files the Go `facile` read, so an existing setup keeps working. No file
+Items 3 to 8 are the files the retired `facile` read, so an existing setup keeps working. No file
 means no extra tools.
 
 ```yaml
