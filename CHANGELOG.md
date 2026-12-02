@@ -7,6 +7,22 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-02
+
+### Changed
+
+- An install prints one line before the work and one after. The `Installing <tool>` and
+  `Updating kit` lines are gone: the `Downloading <tool> <version>` line already names the tool.
+- A source build prints `Fetching the <tool> source`.
+- A missing requirement names the tool once: `gare: needs podman on your PATH`.
+- A run over one package no longer ends with `1 of 1 packages failed`. The package's own error
+  line is the report.
+
+### Removed
+
+- The `auth:` blocks in the catalog and the `auth` field on a catalog tool. They existed for
+  `facile login`, and `facile` is retired. Each tool signs in with its own `login` command.
+
 ## [0.1.0] - 2026-11-17
 
 ### Added
