@@ -31,7 +31,7 @@ integrations/SKILL.md      the agent skill for kit
 | Module | What it owns |
 |---|---|
 | `catalog` | The Facile catalog: the embedded copy, the daily refresh, the cache, the user sources file, `facile.toml` and `mise.toml` discovery, merging |
-| `facile` | Facile tools: release download with retries and the API fallback, checksum, extract, atomic install, source build, agent skills, MCP registration, latest-tag lookup and its daily cache, update checks, self-update, doctor checks |
+| `facile` | Facile tools: release download with retries and the API fallback, checksum, extract, atomic install, source build, agent skills, MCP registration, latest-tag lookup and its daily cache, update checks, upgrading kit itself, doctor checks |
 | `flathub` | The `flatpak` CLI at user scope: the remote, install, uninstall, update, list, search, ID validation |
 | `nix` | The per-user `buildEnv` profile: build, prune, rollback, the `nix.json` record, attribute validation |
 | `listfile` | The list file: path resolution, the seed, parsing, dedupe, the lock and the atomic write |

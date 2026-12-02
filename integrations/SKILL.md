@@ -44,7 +44,6 @@ kit upgrade [package]...       Upgrade everything listed, then kit itself
 kit undo                       Roll the Nix profile back one generation
 kit doctor                     Health checks
 kit setup nix [--yes]          Run the upstream Nix installer
-kit self-update                Replace kit with its latest release
 
 Global: --file <path>  --bin-dir <dir>  --json  --no-color  -q  -v
 ```

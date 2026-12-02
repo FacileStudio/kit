@@ -55,7 +55,6 @@ pub fn run(cli: &Cli, ui: &Ui) -> Result<()> {
         Command::Undo(args) => undo::run(&ctx, &args.source),
         Command::Doctor => doctor::run(&ctx),
         Command::Setup(args) => setup::run(&ctx, &args.target),
-        Command::SelfUpdate(args) => selfupdate::run(&ctx, *args),
         Command::Version => version::run(&ctx),
     }
 }

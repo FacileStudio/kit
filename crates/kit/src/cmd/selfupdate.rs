@@ -3,26 +3,12 @@ use kit_core::facile::{SelfOptions, SelfOutcome};
 use serde_json::{json, Value};
 
 use super::{Ctx, VERSION};
-use crate::cli::SelfArgs;
 use crate::ui::Failure;
 
-/// `kit self-update`.
-pub fn run(ctx: &Ctx, args: SelfArgs) -> Result<()> {
-    let outcome = update_self(ctx, args)?;
-    if ctx.ui.json() {
-        ctx.ui.emit(&outcome);
-    }
-    Ok(())
-}
-
-/// Replaces the running kit at its own path, or says which package manager owns it.
-pub fn update_self(ctx: &Ctx, args: SelfArgs) -> Result<Value> {
+/// Replaces the running kit at its own path, or says which package manager owns it. `kit upgrade` runs it last.
+pub fn update_self(ctx: &Ctx, opts: SelfOptions) -> Result<Value> {
     let backend = ctx.backend()?;
     let exe = std::env::current_exe().context("cannot locate the running kit")?;
-    let opts = SelfOptions {
-        force: args.force,
-        source: args.source,
-    };
     let outcome = backend
         .self_update(VERSION, &exe, opts, ctx.ui)
         .map_err(|e| Failure::new(format!("kit did not update: {e}"), Vec::new()))?;
@@ -44,7 +30,7 @@ fn describe(ctx: &Ctx, outcome: SelfOutcome) -> Value {
             ctx.ui
                 .step(&format!("kit {v} is a source build, leaving it alone"));
             ctx.ui
-                .hint("kit self-update --force replaces it with the published release");
+                .hint("kit upgrade kit --force replaces it with the published release");
             json!({ "outcome": "source-build", "version": v })
         }
         SelfOutcome::Managed {

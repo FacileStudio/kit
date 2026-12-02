@@ -16,8 +16,14 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 
 ### Changed
 
+- `kit upgrade kit` upgrades kit alone. Hints that said `kit self-update` now say this.
 - `kit update` now refreshes the catalog and the latest-release cache and prints what
   `kit upgrade` would install. It installs nothing. `kit update --check` is gone.
+
+### Removed
+
+- `kit self-update`. `kit upgrade` already upgrades kit last, and `kit upgrade kit` upgrades it
+  alone.
 
 ### Fixed
 

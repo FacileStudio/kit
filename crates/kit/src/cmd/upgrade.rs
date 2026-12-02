@@ -1,6 +1,6 @@
 use anyhow::Result;
 use kit_core::catalog::Manifest;
-use kit_core::facile::UpdateOptions;
+use kit_core::facile::{SelfOptions, UpdateOptions};
 use kit_core::listfile::Source;
 use serde_json::json;
 
@@ -9,7 +9,7 @@ use super::names::split_self;
 use super::selfupdate::update_self;
 use super::update_parts::{self, targets, Targets};
 use super::Ctx;
-use crate::cli::{SelfArgs, UpgradeArgs};
+use crate::cli::UpgradeArgs;
 
 /// `kit upgrade`: Facile tools, Flathub apps, the Nix profile, then kit itself last.
 pub fn run(ctx: &Ctx, args: &UpgradeArgs) -> Result<()> {
@@ -34,7 +34,7 @@ pub fn run(ctx: &Ctx, args: &UpgradeArgs) -> Result<()> {
 }
 
 fn self_step(ctx: &Ctx, args: &UpgradeArgs) -> Option<Done> {
-    let opts = SelfArgs {
+    let opts = SelfOptions {
         force: args.force,
         source: args.source,
     };

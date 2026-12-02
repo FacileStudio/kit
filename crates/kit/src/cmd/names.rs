@@ -32,6 +32,6 @@ pub fn is_self(name: &str) -> bool {
 /// The answer to adding or removing kit: it only replaces itself.
 pub fn self_error() -> anyhow::Error {
     anyhow!(
-        "kit does not add or remove itself: `kit self-update` replaces the running binary in place"
+        "kit does not add or remove itself: `kit upgrade kit` replaces the running binary in place"
     )
 }

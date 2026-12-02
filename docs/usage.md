@@ -51,7 +51,6 @@ upgrade      Install the newer releases of listed packages and kit itself
 undo         Roll the Nix profile back one generation
 doctor       Check the health of the kit installation
 setup        Set up a package backend
-self-update  Replace kit with its latest release
 version      Print the kit version
 ```
 
@@ -209,8 +208,12 @@ Usage: kit upgrade [OPTIONS] [package]...
       --no-skill       Skip AI agent skill registration
 ```
 
+Name `kit` to upgrade kit alone. kit replaces itself in place; when Homebrew or another
+package manager owns the binary, kit names that manager's upgrade command instead.
+
 ```sh
 kit upgrade sablier casier
+kit upgrade kit
 ```
 
 ### `kit undo`
@@ -256,22 +259,6 @@ Usage: kit setup nix [OPTIONS]
 
 ```sh
 kit setup nix
-```
-
-### `kit self-update`
-
-Replaces the running kit with its latest release. When Homebrew or another package manager
-owns the binary, kit names that manager's update command instead.
-
-```text
-Usage: kit self-update [OPTIONS]
-
-      --force          Replace kit even when it is current or a source build
-      --source         Build kit from source, ignore published releases
-```
-
-```sh
-kit self-update
 ```
 
 ### `kit version`

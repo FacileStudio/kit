@@ -47,7 +47,7 @@ impl Owner {
             (Owner::Homebrew, _) => format!("brew upgrade {name}"),
             (Owner::Nix, _) => "nixos-rebuild switch, or home-manager switch".to_string(),
             (Owner::Mise, _) => "mise upgrade".to_string(),
-            (_, "kit") => "kit self-update".to_string(),
+            (_, "kit") => "kit upgrade kit".to_string(),
             _ => format!("kit upgrade {name}"),
         }
     }

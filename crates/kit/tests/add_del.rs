@@ -95,7 +95,7 @@ fn kit_refuses_to_add_or_remove_itself() {
     for cmd in ["add", "del"] {
         let out = sb.run(&[cmd, "kit"]);
         assert_eq!(out.status.code(), Some(1));
-        assert!(stderr(&out).contains("kit self-update"), "{}", stderr(&out));
+        assert!(stderr(&out).contains("kit upgrade kit"), "{}", stderr(&out));
     }
 }
 

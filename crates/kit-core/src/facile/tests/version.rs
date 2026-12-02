@@ -104,7 +104,7 @@ fn foreign_owners_name_their_update_command() {
         "brew upgrade --cask kit"
     );
     assert_eq!(Owner::Mise.update_command("opus"), "mise upgrade");
-    assert_eq!(Owner::Kit.update_command("kit"), "kit self-update");
+    assert_eq!(Owner::Kit.update_command("kit"), "kit upgrade kit");
     assert_eq!(Owner::Kit.update_command("opus"), "kit upgrade opus");
     assert!(Owner::Nix.is_foreign() && !Owner::Kit.is_foreign() && !Owner::Other.is_foreign());
 }

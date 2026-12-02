@@ -1,5 +1,5 @@
 //! The Facile tool backend: release download, checksum, atomic install, source build, agent skills,
-//! MCP registration, update checks, self-update and doctor checks.
+//! MCP registration, update checks, upgrading kit itself and doctor checks.
 //!
 //! Load-bearing rules, kept from facile:
 //! - Verify by running: every version reported is the one the installed binary printed.

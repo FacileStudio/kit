@@ -57,7 +57,7 @@ fn split_self_takes_kit_out_of_an_update() {
 #[test]
 fn unknown_tool_answers_for_kit() {
     let message = self_error().to_string();
-    assert!(message.contains("kit self-update"), "{message}");
+    assert!(message.contains("kit upgrade kit"), "{message}");
     assert!(
         !message.contains("unknown"),
         "kit is a listing row; calling it unknown reads as a bug"

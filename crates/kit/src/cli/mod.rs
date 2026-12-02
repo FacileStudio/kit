@@ -7,8 +7,7 @@ use std::path::PathBuf;
 use clap::{Parser, Subcommand};
 
 pub use args::{
-    AddArgs, DelArgs, ListArgs, SearchArgs, SelfArgs, SetupArgs, SetupTarget, UndoArgs,
-    UpgradeArgs, YesArgs,
+    AddArgs, DelArgs, ListArgs, SearchArgs, SetupArgs, SetupTarget, UndoArgs, UpgradeArgs, YesArgs,
 };
 
 /// Keep one list of Facile tools, Flathub apps and Nix packages, and make the machine match it.
@@ -84,8 +83,6 @@ pub enum Command {
     Doctor,
     /// Set up a package backend
     Setup(SetupArgs),
-    /// Replace kit with its latest release
-    SelfUpdate(SelfArgs),
     /// Print the kit version
     Version,
 }

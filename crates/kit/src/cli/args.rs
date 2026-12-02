@@ -121,14 +121,3 @@ pub enum SetupTarget {
     /// Install Nix with the upstream multi-user installer
     Nix(YesArgs),
 }
-
-/// `kit self-update`.
-#[derive(Debug, Clone, Copy, Default, Args)]
-pub struct SelfArgs {
-    /// Replace kit even when it is current or a source build
-    #[arg(long)]
-    pub force: bool,
-    /// Build kit from source, ignore published releases
-    #[arg(long)]
-    pub source: bool,
-}
