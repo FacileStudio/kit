@@ -7,6 +7,8 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-02
+
 ### Changed
 
 - kit fetches everything from https://forge.facile.studio instead of GitHub: the catalog,
