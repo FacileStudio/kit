@@ -247,7 +247,7 @@ tools:
 
   - name: widgets
     summary: "Wayland desktop widgets: statusbar, sidebar and launcher"
-    repo: saravenpi/widgets
+    repo: yann/widgets
     branch: main
     bin: statusbar
     bins:

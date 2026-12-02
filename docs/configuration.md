@@ -53,8 +53,8 @@ kit does not read the retired `facile` installer's files: `~/.facile.yml`, `~/.f
 `$XDG_CONFIG_HOME/facile/`. No file means no extra tools.
 
 ```yaml
-palette: saravenpi/palette
-pres: saravenpi/pres@dev
+palette: yann/palette
+pres: yann/pres@dev
 
 my-tool:
   summary: A short description

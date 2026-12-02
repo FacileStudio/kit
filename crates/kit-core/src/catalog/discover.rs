@@ -57,20 +57,26 @@ pub(crate) fn resolve_single(fetch: &dyn Fetch, s: &SingleSource) -> Result<Tool
 }
 
 /// Reads facile.toml, then the `[facile]` block of mise.toml, from the repo's branches.
+/// The tool keeps the repo it was read from: a stale `repo` in the file would clone a moved repo's old home.
 pub(crate) fn discover_tool(
     fetch: &dyn Fetch,
     repo: &str,
     branch: &str,
 ) -> Result<Option<Tool>, CatalogError> {
     let first = probe_repo_file(fetch, repo, "facile.toml", branch);
-    if let Ok(Some(t)) = first {
-        return Ok(Some(t));
-    }
-    match probe_repo_file(fetch, repo, "mise.toml", branch) {
+    let found = match first {
         Ok(Some(t)) => Ok(Some(t)),
-        Err(e) => Err(e),
-        Ok(None) => first,
-    }
+        first => match probe_repo_file(fetch, repo, "mise.toml", branch) {
+            Ok(None) => first,
+            other => other,
+        },
+    };
+    found.map(|tool| {
+        tool.map(|mut t| {
+            t.repo = repo.to_string();
+            t
+        })
+    })
 }
 
 fn probe_repo_file(

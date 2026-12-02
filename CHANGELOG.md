@@ -7,11 +7,22 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 
 ## [Unreleased]
 
+### Changed
+
+- The `widgets` catalog entry points at `yann/widgets` on the forge, and the configuration docs
+  use `yann/palette` and `yann/pres`.
+
 ### Removed
 
 - kit no longer reads extra tool sources from the retired `facile` config: `~/.facile.yml`,
   `~/.facile.yaml` and `~/.config/facile/` (`config.yml`, `config.yaml`, `sources.yml`,
   `sources.yaml`). Move them to `~/.config/kit/config.yml`.
+
+### Fixed
+
+- A sources entry such as `palette: yann/palette` installs from the repo it names. Before, kit
+  cloned the `repo` written in that repo's `facile.toml` or `mise.toml` `[facile]` block, which
+  breaks once a repo moves owner. Repos found through a list source get the same fix.
 
 ## [0.4.0] - 2026-12-02
 

@@ -133,3 +133,28 @@ fn live_fetch_reaches_the_catalog_on_main() {
     assert!(l.refresh().unwrap().get("sablier").is_some());
     assert!(l.cache_path().exists());
 }
+
+#[test]
+fn the_entry_repo_wins_over_a_stale_repo_in_the_fetched_metadata() {
+    let home = tempfile::tempdir().unwrap();
+    let mut l = with_sources(
+        home.path(),
+        "moved: new-owner/moved\nlisted: new-owner/listed\n",
+    );
+    let toml = "name = \"moved\"\nrepo = \"old-owner/moved\"\nbuild = \"rust\"\n";
+    let mise = "[facile]\nname = \"listed\"\nrepo = \"old-owner/listed\"\n";
+    (l.fetch, _) = site(&[
+        (
+            &format!("{RAW}/new-owner/moved/raw/branch/main/facile.toml"),
+            toml,
+        ),
+        (
+            &format!("{RAW}/new-owner/listed/raw/branch/main/mise.toml"),
+            mise,
+        ),
+    ]);
+    let m = l.load().unwrap();
+    assert!(m.load_errors.is_empty(), "{:?}", m.load_errors);
+    assert_eq!(m.get("moved").unwrap().repo, "new-owner/moved");
+    assert_eq!(m.get("listed").unwrap().repo, "new-owner/listed");
+}
