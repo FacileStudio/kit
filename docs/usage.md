@@ -1,6 +1,6 @@
 # kit: Usage
 
-Every command and flag of `kit` 0.4.0, taken from its `--help` output, with one example each.
+Every command and flag of `kit` 0.4.1, taken from its `--help` output, with one example each.
 
 ## Packages
 

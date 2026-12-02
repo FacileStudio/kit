@@ -7,6 +7,8 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-02
+
 ### Changed
 
 - The `widgets` catalog entry points at `yann/widgets` on the forge, and the configuration docs
