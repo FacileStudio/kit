@@ -7,7 +7,8 @@ use std::path::PathBuf;
 use clap::{Parser, Subcommand};
 
 pub use args::{
-    AddArgs, DelArgs, ListArgs, SelfArgs, SetupArgs, SetupTarget, UndoArgs, UpdateArgs, YesArgs,
+    AddArgs, DelArgs, ListArgs, SearchArgs, SelfArgs, SetupArgs, SetupTarget, UndoArgs,
+    UpgradeArgs, YesArgs,
 };
 
 /// Keep one list of Facile tools, Flathub apps and Nix packages, and make the machine match it.
@@ -65,14 +66,18 @@ pub enum Command {
     Sync,
     /// List what the list file names and what is installed
     List(ListArgs),
+    /// Search the Facile catalog, Flathub and nixpkgs
+    Search(SearchArgs),
     /// Report drift between the list file and this machine
     Check,
     /// Add what is installed but not listed to the list file
     Dump(YesArgs),
     /// Remove what is installed but not listed
     Clean(YesArgs),
-    /// Update listed packages and kit itself
-    Update(UpdateArgs),
+    /// Refresh the catalog and the latest releases, and show what can be upgraded
+    Update,
+    /// Install the newer releases of listed packages and kit itself
+    Upgrade(UpgradeArgs),
     /// Roll the Nix profile back one generation
     Undo(UndoArgs),
     /// Check the health of the kit installation

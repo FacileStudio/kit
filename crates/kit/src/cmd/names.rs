@@ -14,9 +14,9 @@ pub fn split_names(args: &[String]) -> Vec<String> {
     out
 }
 
-/// Takes kit out of an update's names: whether kit updates, the other names, and whether any name was given.
+/// Takes kit out of an upgrade's names: whether kit upgrades, the other names, and whether any name was given.
 ///
-/// `kit update kit` updates kit alone, so naming only kit must not widen to everything listed.
+/// `kit upgrade kit` upgrades kit alone, so naming only kit must not widen to everything listed.
 pub fn split_self(args: &[String]) -> (bool, Vec<String>, bool) {
     let names = split_names(args);
     let named = !names.is_empty();

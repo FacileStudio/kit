@@ -15,7 +15,7 @@ List file: `~/.config/kit/kit.yml` (or `--file`, or `KIT_FILE`)
 
 Use when the user wants a tool installed or removed and wants the machine to remember it.
 Triggers: "install sablier", "add a Facile tool", "install firefox from Flathub", "install
-ripgrep with nix", "update my tools", "what is installed", "set up this machine", "kit sync",
+ripgrep with nix", "update my tools", "find a package", "what is installed", "set up this machine", "kit sync",
 "kit.yml"
 
 ## Commands
@@ -33,11 +33,13 @@ kit del <package>...           Remove from the list and uninstall (aliases rm, r
 kit sync                       Install what the list names and is missing
 kit list                       Listed packages and their state
   --check                     Ask GitHub for latest releases now
+  --all                       Also every Facile catalog tool not listed
+kit search <query>...          Find packages in the catalog, Flathub and nixpkgs
 kit check                      Drift between list and machine; exit 1 on drift
 kit dump [--yes]               Add installed but unlisted packages to the list
 kit clean [--yes]              Remove installed but unlisted packages
-kit update [package]...        Update everything listed, then kit itself
-  --check                     Report only
+kit update                     Refresh the catalog and show what can be upgraded
+kit upgrade [package]...       Upgrade everything listed, then kit itself
   --force                     Reinstall even when current
 kit undo                       Roll the Nix profile back one generation
 kit doctor                     Health checks

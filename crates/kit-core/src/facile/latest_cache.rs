@@ -32,6 +32,14 @@ fn now_secs(now: SystemTime) -> u64 {
         .unwrap_or(0)
 }
 
+fn store(entries: &mut HashMap<String, Entry>, tags: HashMap<String, String>, at: u64) {
+    for (repo, tag) in tags {
+        if !tag.is_empty() {
+            entries.insert(repo, Entry { tag, checked: at });
+        }
+    }
+}
+
 impl LatestCache {
     /// The cache at `<cache_dir>/latest.json` with the daily lifetime.
     pub fn in_dir(cache_dir: PathBuf) -> LatestCache {
@@ -57,11 +65,7 @@ impl LatestCache {
             .cloned()
             .collect();
         if !missing.is_empty() {
-            for (repo, tag) in github.latest(&missing) {
-                if !tag.is_empty() {
-                    entries.insert(repo, Entry { tag, checked: at });
-                }
-            }
+            store(&mut entries, github.latest(&missing), at);
             self.write(&entries);
         }
         repos
@@ -73,6 +77,20 @@ impl LatestCache {
                 )
             })
             .collect()
+    }
+
+    /// Asks GitHub for every repo now, whatever the age of its entry, and saves the answers.
+    pub fn refresh(
+        &self,
+        github: &Github,
+        repos: &[String],
+        now: SystemTime,
+    ) -> HashMap<String, String> {
+        let fresh = github.latest(repos);
+        let mut entries = self.read();
+        store(&mut entries, fresh.clone(), now_secs(now));
+        self.write(&entries);
+        fresh
     }
 
     fn read(&self) -> HashMap<String, Entry> {

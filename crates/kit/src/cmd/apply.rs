@@ -128,10 +128,7 @@ pub fn sync_nix(
     ));
     match nix.sync(attrs) {
         Ok(built) => {
-            ctx.ui.success(&format!(
-                "Nix profile built from nixpkgs {}",
-                short(&built.rev)
-            ));
+            ctx.ui.success(&built_line(&built.rev));
             Ok(mark(state, ""))
         }
         Err(e) => {
@@ -141,8 +138,13 @@ pub fn sync_nix(
     }
 }
 
-fn short(rev: &str) -> &str {
-    rev.get(..12).unwrap_or(rev)
+fn built_line(rev: &str) -> String {
+    match rev.get(..12) {
+        Some(short) if rev.chars().all(|c| c.is_ascii_hexdigit()) => {
+            format!("Nix profile built from nixpkgs {short}")
+        }
+        _ => "Nix profile built".to_string(),
+    }
 }
 
 /// Warns, never fixes, when the bin directory is not on PATH.

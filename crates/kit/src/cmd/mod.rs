@@ -16,12 +16,14 @@ mod list_render;
 mod machine;
 mod names;
 mod pick;
+mod search;
 mod selfupdate;
 mod setup;
 mod sync;
 mod undo;
 mod update;
 mod update_parts;
+mod upgrade;
 mod version;
 
 #[cfg(test)]
@@ -44,10 +46,12 @@ pub fn run(cli: &Cli, ui: &Ui) -> Result<()> {
         Command::Del(args) => del::run(&ctx, args),
         Command::Sync => sync::run(&ctx),
         Command::List(args) => list::run(&ctx, args),
+        Command::Search(args) => search::run(&ctx, args),
         Command::Check => check::run(&ctx),
         Command::Dump(args) => dump::run(&ctx, args.yes),
         Command::Clean(args) => clean::run(&ctx, args.yes),
-        Command::Update(args) => update::run(&ctx, args),
+        Command::Update => update::run(&ctx),
+        Command::Upgrade(args) => upgrade::run(&ctx, args),
         Command::Undo(args) => undo::run(&ctx, &args.source),
         Command::Doctor => doctor::run(&ctx),
         Command::Setup(args) => setup::run(&ctx, &args.target),

@@ -7,6 +7,24 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). While on
 
 ## [Unreleased]
 
+### Added
+
+- `kit search <query>`: matches Facile catalog names and summaries, searches Flathub, and checks
+  nixpkgs for an exact attribute.
+- `kit list --all`: lists every Facile catalog tool, with the unlisted ones marked `available`.
+- `kit upgrade`: installs newer releases, as `kit update` did before.
+
+### Changed
+
+- `kit update` now refreshes the catalog and the latest-release cache and prints what
+  `kit upgrade` would install. It installs nothing. `kit update --check` is gone.
+
+### Fixed
+
+- Nix works when the `nixpkgs` registry points at a store path, as nix-darwin and Determinate
+  Nix set it up. kit no longer fails with `nix flake metadata nixpkgs has no locked revision`:
+  it falls back to the locked NAR hash.
+
 ## [0.2.0] - 2026-12-02
 
 ### Changed

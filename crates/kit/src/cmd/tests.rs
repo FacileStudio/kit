@@ -82,6 +82,7 @@ fn root_version_is_inherited_by_every_subcommand() {
 #[test]
 fn state_of_reads_like_the_listing() {
     let row = |installed, version: &str, latest: &str, outdated| Row {
+        listed: true,
         installed,
         version: version.into(),
         latest: latest.into(),
@@ -96,6 +97,11 @@ fn state_of_reads_like_the_listing() {
     assert_eq!(state_of(&row(false, "", "", false)), "not installed");
     assert_eq!(state_of(&row(true, "1.2.3", "", false)), "1.2.3");
     assert_eq!(state_of(&row(true, "", "", false)), "installed");
+    let catalog_only = Row {
+        listed: false,
+        ..row(false, "", "", false)
+    };
+    assert_eq!(state_of(&catalog_only), "available");
 }
 
 #[test]

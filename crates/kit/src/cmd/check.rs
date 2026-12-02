@@ -62,7 +62,7 @@ fn render(ctx: &Ctx, drift: &Drift) {
         hints.push("run `kit dump` to list what is extra, or `kit clean` to remove it");
     }
     if !drift.outdated.is_empty() {
-        hints.push("run `kit update` to update what is outdated");
+        hints.push("run `kit upgrade` to install the newer releases");
     }
     hints.iter().for_each(|h| ctx.ui.out(&ctx.ui.dim(h)));
 }

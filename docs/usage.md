@@ -42,10 +42,12 @@ add          Add packages to the list and install them
 del          Remove packages from the list and uninstall them [aliases: rm, remove, uninstall]
 sync         Install what the list names and is missing
 list         List what the list file names and what is installed
+search       Search the Facile catalog, Flathub and nixpkgs
 check        Report drift between the list file and this machine
 dump         Add what is installed but not listed to the list file
 clean        Remove what is installed but not listed
-update       Update listed packages and kit itself
+update       Refresh the catalog and the latest releases, and show what can be upgraded
+upgrade      Install the newer releases of listed packages and kit itself
 undo         Roll the Nix profile back one generation
 doctor       Check the health of the kit installation
 setup        Set up a package backend
@@ -108,16 +110,32 @@ kit sync --quiet
 ### `kit list`
 
 Lists what the list file names and what is installed, one section per source, with kit first.
-Latest Facile releases come from a daily cache.
+Latest Facile releases come from a daily cache. `--all` adds every other Facile catalog tool,
+marked `available` when it is not installed.
 
 ```text
 Usage: kit list [OPTIONS]
 
       --check          Ask GitHub for the latest Facile releases now instead of using the daily cache
+  -a, --all            Also show every Facile catalog tool the list does not name
 ```
 
 ```sh
-kit list --check
+kit list --all
+```
+
+### `kit search`
+
+Matches the query against the name and summary of every Facile catalog tool, searches Flathub
+when `flatpak` is installed, and checks nixpkgs for an attribute of that exact name when `nix`
+is installed. Exits 1 when nothing matches.
+
+```text
+Usage: kit search [OPTIONS] <query>...
+```
+
+```sh
+kit search time
 ```
 
 ### `kit check`
@@ -166,21 +184,33 @@ kit clean
 
 ### `kit update`
 
-With no package, updates every listed Facile tool, every Flathub app, the Nix profile, then
+Fetches the Facile catalog, asks for the latest release of kit and of every listed Facile tool,
+saves them in the daily cache, and prints what `kit upgrade` would install. It installs nothing.
+
+```text
+Usage: kit update [OPTIONS]
+```
+
+```sh
+kit update
+```
+
+### `kit upgrade`
+
+With no package, upgrades every listed Facile tool, every Flathub app, the Nix profile, then
 kit itself last. A Facile tool that already reports its latest release is left alone. The Nix
 profile is rebuilt when the registry `nixpkgs` moved.
 
 ```text
-Usage: kit update [OPTIONS] [package]...
+Usage: kit upgrade [OPTIONS] [package]...
 
       --force          Reinstall even when already at the latest release
-      --check          Report what is out of date without installing anything
       --source         Build Facile tools from source, ignore published releases
       --no-skill       Skip AI agent skill registration
 ```
 
 ```sh
-kit update sablier casier
+kit upgrade sablier casier
 ```
 
 ### `kit undo`

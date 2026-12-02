@@ -12,7 +12,9 @@ match it. It replaces the `facile` installer.
 - Installs Nix packages into one per-user profile, without sudo and without `nix profile`
 - Records every `kit add` and `kit del` in `~/.config/kit/kit.yml`
 - Rebuilds a machine from that file with `kit sync`, and reports drift with `kit check`
-- Updates Facile tools, Flathub apps, the Nix profile and itself with `kit update`
+- Shows what is outdated with `kit update`, and upgrades Facile tools, Flathub apps, the Nix
+  profile and itself with `kit upgrade`
+- Finds packages with `kit search`
 - Rolls the Nix profile back one generation with `kit undo`
 - Prints one JSON document with `--json` on every command
 
@@ -51,7 +53,9 @@ kit del ripgrep
 kit sync
 kit list
 kit check
+kit search time
 kit update
+kit upgrade
 ```
 
 A bare name is looked up in the Facile catalog, then on Flathub, then in nixpkgs. Prefix it to

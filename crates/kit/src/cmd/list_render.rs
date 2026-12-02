@@ -11,6 +11,7 @@ pub fn state_of(row: &Row) -> String {
         r if r.installed && !r.version.is_empty() => r.version.clone(),
         r if r.installed => "installed".into(),
         r if !r.note.is_empty() => r.note.clone(),
+        r if !r.listed => "available".into(),
         _ => "not installed".into(),
     }
 }
@@ -78,15 +79,8 @@ fn footer(ctx: &Ctx, listing: &Listing) {
         .iter()
         .filter(|r| r.outdated && !(r.name == "kit" && managed.is_some()))
         .count();
-    match count {
-        0 => {}
-        1 => ctx
-            .ui
-            .out(&ctx.ui.dim("1 update available, run `kit update`")),
-        n => ctx.ui.out(
-            &ctx.ui
-                .dim(&format!("{n} updates available, run `kit update`")),
-        ),
+    if count > 0 {
+        ctx.ui.out(&ctx.ui.dim(&super::update::available(count)));
     }
     if let Some(owner) = managed.filter(|_| listing.facile.first().is_some_and(|r| r.outdated)) {
         let line = format!(
